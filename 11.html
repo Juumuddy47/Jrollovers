@@ -1,0 +1,4228 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060d18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="J ROLLOVERS" />
+  <title>J ROLLOVERS</title>
+  <style>
+    /* Critical first-paint: dark splash only — no white flash, logo theme */
+    html, body {
+      background: #060d18 !important;
+      background-color: #060d18 !important;
+      color: #fff;
+      margin: 0;
+    }
+  </style>
+  <link id="faviconLink" rel="icon" type="image/png" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" />
+  <link id="manifestLink" />
+  <script>
+    // =================================================================
+    // UNIFIED LOGO GENERATOR (Welcome, Mini App Icon, Favicon & Notif)
+    // =================================================================
+    window.APP_LOGO_URL = '';
+    (function setupUnifiedLogo() {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createRadialGradient(200, 180, 30, 256, 256, 256);
+      bgGrad.addColorStop(0, '#132a4a');
+      bgGrad.addColorStop(1, '#070f1d');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.beginPath();
+      ctx.arc(256, 256, 232, 0, Math.PI * 2);
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(256, 256, 212, 0, Math.PI * 2);
+      ctx.lineWidth = 16;
+      ctx.strokeStyle = '#eab308';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(245, 158, 11, 0.65)';
+      ctx.shadowBlur = 24;
+      ctx.font = '900 310px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText('J', 256, 274);
+      ctx.restore();
+
+      const pngDataUrl = canvas.toDataURL('image/png');
+      window.APP_LOGO_URL = pngDataUrl;
+
+      document.getElementById('faviconLink').href = pngDataUrl;
+      document.getElementById('appleIconLink').href = pngDataUrl;
+
+      const manifest = {
+        name: 'J ROLLOVERS',
+        short_name: 'J ROLLOVERS',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#060d18',
+        theme_color: '#060d18',
+        icons: [
+          {
+            src: pngDataUrl,
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+      document.getElementById('manifestLink').href =
+        'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #060d18;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 12%, rgba(0, 180, 230, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(20, 90, 180, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #040912 0%, #091526 50%, #050b14 100%);
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      /* opacity-only entrance — no transform (transform breaks position:fixed children) */
+      animation: uniqueScreenEntrance 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes uniqueScreenEntrance {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* =================================================================
+       UNIQUE MOVING OUTING & AMBIENT MOTION BACKGROUND
+       ================================================================= */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb-magenta {
+      position: absolute;
+      top: -8%;
+      right: -18%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 50, 138, 0.65) 0%, rgba(110, 30, 110, 0.25) 48%, transparent 72%);
+      filter: blur(36px);
+      animation: floatOrb1 7s ease-in-out infinite alternate;
+    }
+
+    .orb-cyan {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, rgba(16, 185, 129, 0.22) 48%, transparent 72%);
+      filter: blur(42px);
+      animation: floatOrb2 8s ease-in-out infinite alternate;
+    }
+
+    .orb-navy {
+      position: absolute;
+      bottom: -10%;
+      left: -15%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 64, 175, 0.55) 0%, transparent 70%);
+      filter: blur(38px);
+    }
+
+    /* Unique Moving Outing Orbit Ring */
+    .moving-outing-orbit {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 460px;
+      height: 460px;
+      margin-left: -230px;
+      margin-top: -230px;
+      border-radius: 50%;
+      border: 1px dashed rgba(234, 179, 8, 0.16);
+      pointer-events: none;
+      z-index: 0;
+      animation: outingOrbitSpin 24s linear infinite;
+    }
+
+    .moving-outing-orbit::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 14px #22d3ee, 0 0 28px #eab308;
+    }
+
+    @keyframes outingOrbitSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-20px, 25px) scale(1.08); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(-50%, -50%) scale(0.96); }
+      100% { transform: translate(-46%, -54%) scale(1.06); }
+    }
+
+    .j-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #132a4a 0%, #070f1d 100%);
+      border: 2.5px solid #eab308;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.22), 0 0 28px rgba(234, 179, 8, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: #f59e0b;
+      text-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+      user-select: none;
+      animation: emblemPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2), 0 0 24px rgba(234, 179, 8, 0.35); }
+      50% { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.35), 0 0 36px rgba(234, 179, 8, 0.55); }
+    }
+
+    /* =================================================================
+       ENHANCED PAGE-TO-PAGE LOADER (1.20s)
+       ================================================================= */
+    .page-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 2500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .page-loader-overlay.active {
+      display: flex;
+      animation: fadeLoaderIn 0.16s ease forwards;
+    }
+
+    @keyframes fadeLoaderIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .loader-ring-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gold-spinner {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 4px solid rgba(234, 179, 8, 0.15);
+      border-top-color: #eab308;
+      border-right-color: #22d3ee;
+      animation: spinLoader 0.72s linear infinite;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .loader-center-j {
+      position: absolute;
+      font-size: 25px;
+      font-weight: 900;
+      color: #f59e0b;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-bar-track {
+      width: 160px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #22d3ee, #eab308);
+      transform: translateX(-100%);
+      animation: loaderProgress 1.2s ease-in-out forwards;
+    }
+
+    @keyframes loaderProgress {
+      to { transform: translateX(0%); }
+    }
+
+    .page-loader-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.5px;
+    }
+
+    /* =================================================================
+       1. WELCOME SCREEN & 2. PROFILE SCREEN (Register / Edit)
+       ================================================================= */
+    #welcome-screen, #profile-setup-screen {
+      justify-content: space-between;
+      padding: 46px 24px 42px;
+      position: relative;
+      overflow: hidden;
+      background: #070913;
+    }
+
+    .welcome-top-badge {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .welcome-center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 340px;
+      margin: auto 0;
+      width: 100%;
+    }
+
+    .welcome-title {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .welcome-brand {
+      display: block;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      background: linear-gradient(90deg, #ffffff 0%, #fde047 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      color: rgba(241, 245, 249, 0.84);
+      line-height: 1.5;
+    }
+
+    .welcome-bottom {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .get-started-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #090d16;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .get-started-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Profile Frame + Side Camera Trigger */
+    .profile-frame-stage {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      margin: 18px auto 14px;
+    }
+
+    .setup-avatar-picker {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: 3px solid #eab308;
+      background: rgba(14, 30, 54, 0.92);
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.2), 0 12px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .setup-avatar-picker img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .setup-avatar-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 800;
+      gap: 3px;
+      padding: 6px;
+    }
+
+    .setup-avatar-placeholder span.add-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .side-camera-btn {
+      position: absolute;
+      bottom: 2px;
+      right: -2px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #fde047;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(34, 211, 238, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .side-camera-btn:active {
+      transform: scale(0.92);
+    }
+
+    .profile-validation-msg {
+      display: none;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid #ef4444;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .setup-name-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(234, 179, 8, 0.6);
+      background: rgba(9, 19, 36, 0.85);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+      margin-top: 6px;
+    }
+
+    .setup-name-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .setup-name-input:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .cancel-edit-btn {
+      display: none;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 28, 48, 0.8);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =================================================================
+       3. HUB SCREEN & UNIQUE CARD ANIMATIONS
+       ================================================================= */
+    #hub-screen {
+      padding: 16px 14px 92px;
+      position: relative;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bottom navigation bar — FIXED to viewport, never scrolls away */
+    .hub-sticky-top {
+      position: fixed !important;
+      top: auto !important;
+      bottom: 12px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      width: calc(100% - 28px);
+      max-width: 400px;
+      z-index: 9999 !important;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      box-sizing: border-box;
+      pointer-events: auto;
+    }
+
+    .hub-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(165deg, rgba(16, 34, 62, 0.97) 0%, rgba(9, 19, 36, 0.99) 100%);
+      border: 1.5px solid rgba(72, 145, 215, 0.45);
+      border-radius: 18px;
+      padding: 9px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(34, 211, 238, 0.08);
+      gap: 6px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hub-profile-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #eab308;
+      background: radial-gradient(circle at 35% 30%, #132a4a 0%, #070f1d 100%);
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hub-profile-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .hub-profile-circle span {
+      font-size: 17px;
+      font-weight: 900;
+      color: #f59e0b;
+    }
+
+    .hub-bottombar,
+    .hub-profile-top {
+      display: none !important;
+    }
+
+    .hub-topbar { display: none; }
+
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-toggle-btn {
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(15, 28, 48, 0.9);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .admin-toggle-btn.is-admin {
+      background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+      border-color: #fde047;
+      color: #091322;
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.45);
+    }
+
+    .users-list-btn {
+      display: none;
+      padding: 8px 9px;
+      border-radius: 11px;
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.14);
+      color: #22d3ee;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .users-list-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(72, 145, 215, 0.5);
+      background: rgba(10, 22, 42, 0.9);
+      color: #f8fafc;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .count-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #060d18;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+    }
+
+    .count-badge.show {
+      display: flex;
+    }
+
+    .hub-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .hub-header h2 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .hub-header h2 span {
+      color: #f59e0b;
+    }
+
+    .hub-header p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    /* Unique Animated Challenge Cards */
+    .challenge-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(16, 34, 62, 0.94) 0%, rgba(9, 19, 36, 0.98) 100%);
+      border: 1.5px solid rgba(72, 145, 215, 0.48);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      animation: cardStaggerGlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .challenge-card:nth-of-type(1) { animation-delay: 0.05s; }
+    .challenge-card:nth-of-type(2) { animation-delay: 0.13s; }
+    .challenge-card:nth-of-type(3) { animation-delay: 0.21s; }
+    .challenge-card:nth-of-type(4) { animation-delay: 0.29s; }
+
+    /* Shimmering Light Sweep Across Cards */
+    .challenge-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 55%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(34, 211, 238, 0.11),
+        rgba(234, 179, 8, 0.14),
+        transparent
+      );
+      transform: rotate(22deg);
+      animation: cardLightSweep 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardLightSweep {
+      0% { left: -80%; }
+      55%, 100% { left: 140%; }
+    }
+
+    @keyframes cardStaggerGlide {
+      0% { opacity: 0; transform: translateX(-18px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .challenge-card:hover {
+      border-color: #eab308;
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(234, 179, 8, 0.22);
+    }
+
+    .challenge-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .card-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-cyan {
+      background: rgba(34, 211, 238, 0.15);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .card-odds-big {
+      font-size: 26px;
+      font-weight: 900;
+      color: #f59e0b;
+      text-shadow: 0 0 14px rgba(245, 158, 11, 0.32);
+      margin: 2px 0 9px;
+    }
+
+    .card-odds-big small {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .card-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 13, 24, 0.78);
+      border: 1px solid rgba(72, 130, 195, 0.28);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 9.5px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .stat-val.target {
+      color: #4ade80;
+    }
+
+    .card-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+      animation: arrowNudge 1.6s ease-in-out infinite;
+    }
+
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .back-welcome-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* =================================================================
+       4. TRACKER SCREEN + APPLY BUTTON
+       ================================================================= */
+    #tracker-screen {
+      padding: 10px 10px 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tracker-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-back-btn {
+      background: rgba(14, 30, 54, 0.92);
+      border: 1px solid rgba(72, 145, 215, 0.5);
+      color: #38bdf8;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stake-control {
+      display: flex;
+      align-items: center;
+      background: rgba(14, 30, 54, 0.92);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 10px;
+      padding: 4px 8px;
+      gap: 5px;
+    }
+
+    .stake-control label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .stake-control input {
+      width: 78px;
+      background: rgba(6, 13, 24, 0.88);
+      border: 1px solid rgba(72, 145, 215, 0.35);
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 6px;
+      text-align: right;
+      outline: none;
+    }
+
+    .mode-pill-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(15, 28, 48, 0.85);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mode-pill-btn.active-admin {
+      background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+      border-color: #fde047;
+      color: #091322;
+    }
+
+    .reset-btn {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #f87171;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn.locked-hidden {
+      display: none;
+    }
+
+    /* Admin Apply Bar */
+    .admin-apply-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(22, 46, 82, 0.96) 0%, rgba(11, 23, 44, 0.98) 100%);
+      border: 1.5px solid #eab308;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .admin-apply-bar.visible {
+      display: flex;
+    }
+
+    .pending-changes-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .apply-changes-btn {
+      padding: 7px 16px;
+      border-radius: 9px;
+      border: 1px solid #fef08a;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #091322;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.4);
+    }
+
+    .apply-changes-btn:active {
+      transform: scale(0.96);
+    }
+
+    #capture-area {
+      padding: 8px 6px;
+      border-radius: 16px;
+      background: #060d18;
+      background-image:
+        radial-gradient(circle at 50% 12%, rgba(0, 180, 230, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(20, 90, 180, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #040912 0%, #091526 50%, #050b14 100%);
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .title-banner {
+      display: inline-block;
+      background: linear-gradient(180deg, #0e223d 0%, #09172b 100%);
+      border: 1.5px solid #e69d24;
+      border-radius: 12px;
+      padding: 9px 26px 10px;
+      box-shadow:
+        0 0 0 3px rgba(10, 25, 47, 0.92),
+        0 0 0 4.5px rgba(100, 175, 235, 0.5),
+        0 8px 24px rgba(0, 195, 255, 0.28),
+        inset 0 -4px 12px rgba(0, 195, 255, 0.22);
+    }
+
+    .title-banner h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .title-banner .prefix {
+      color: #ffffff;
+    }
+
+    .title-banner .rollover {
+      color: #f59e0b;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .table-card {
+      background: linear-gradient(180deg, rgba(14, 30, 54, 0.98) 0%, rgba(9, 20, 38, 0.99) 100%);
+      border: 1.5px solid rgba(72, 145, 215, 0.62);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(180deg, rgba(18, 42, 74, 0.94) 0%, rgba(12, 28, 52, 0.94) 100%);
+      border-bottom: 1px solid rgba(72, 145, 215, 0.3);
+    }
+
+    th {
+      padding: 8px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+    }
+
+    th:nth-child(1), th:nth-child(2), th:nth-child(3) { color: #38bdf8; }
+    th:nth-child(4), th:nth-child(5) { color: #fbbf24; }
+
+    td {
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      border-bottom: 1px solid rgba(56, 115, 180, 0.16);
+      background: transparent !important;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 7px;
+    }
+
+    th:nth-child(1), td:nth-child(1) {
+      border-right: 1px solid rgba(56, 115, 180, 0.15);
+    }
+
+    .day       { color: #60a5fa; font-weight: 700; }
+    .stake     { color: #e2e8f0; }
+    .odds      { color: #22d3ee; font-weight: 700; }
+    .potential { color: #fbbf24; font-weight: 700; }
+
+    .outcome-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      height: 25px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(110, 145, 185, 0.5);
+      background: rgba(15, 28, 48, 0.82);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+      color: transparent;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .outcome-btn.locked-user {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .outcome-btn.win {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-color: #34d399;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    .outcome-btn.lose {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      border-color: #f87171;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    }
+
+    .outcome-btn.pending {
+      background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+      border-color: #facc15;
+      color: #0f172a;
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.55);
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 4px 0 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot { width: 10px; height: 10px; }
+    .dot.empty { border-radius: 3px; border: 1.5px solid #64748b; background: rgba(15, 28, 48, 0.8); }
+    .dot.win { border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.75); }
+    .dot.pending { border-radius: 50%; background: #eab308; box-shadow: 0 0 8px rgba(234, 179, 8, 0.75); }
+    .dot.lose { border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.75); }
+
+    .booking-wrap {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(180deg, #0d1b30 0%, #091322 100%);
+      border-radius: 13px;
+      padding: 7px 10px;
+      border: 1.5px solid rgba(72, 130, 195, 0.45);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .sportbet-circle-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    .sportbet-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ff262e 0%, #e40511 65%, #ad020b 100%);
+      border: 1.5px solid rgba(255, 135, 140, 0.5);
+      box-shadow: 0 0 14px rgba(228, 5, 17, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sportbet-circle svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .sportbet-caption {
+      color: #f8fafc;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      line-height: 1.1;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .booking-content {
+      flex: 1;
+      background: rgba(6, 13, 24, 0.8);
+      border: 1px solid rgba(72, 130, 195, 0.35);
+      border-radius: 9px;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+      min-height: 54px;
+    }
+
+    .booking-label {
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 500;
+      margin-bottom: 2px;
+      width: 100%;
+    }
+
+    .booking-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #4ade80;
+      font-size: 24px;
+      font-weight: 900;
+      font-family: 'Arial Narrow', 'Impact', 'Segoe UI', system-ui, sans-serif;
+      font-stretch: condensed;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+    }
+
+    .booking-input[readonly] {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .booking-export-text {
+      display: none;
+      width: 100%;
+      color: #4ade80;
+      font-size: 24px;
+      font-weight: 900;
+      font-family: 'Arial Narrow', 'Impact', 'Segoe UI', system-ui, sans-serif;
+      font-stretch: condensed;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      text-align: center;
+      text-transform: uppercase;
+      min-height: 25px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 10.5px;
+      color: #8fa6c2;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .footer .responsible {
+      color: #d97706;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      margin: 2px 0;
+    }
+
+    .download-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 14px auto 0;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #059669, #10b981);
+      border: 1px solid #34d399;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    /* =================================================================
+       5. FULL PAGE NOTIFICATIONS SCREEN
+       ================================================================= */
+    #notifications-screen {
+      padding: 16px 14px 32px;
+      position: relative;
+    }
+
+    .fullpage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .fullpage-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      flex: 1;
+    }
+
+    .fullpage-title span {
+      color: #f59e0b;
+    }
+
+    .admin-announce-box {
+      display: none;
+      background: linear-gradient(165deg, rgba(18, 38, 68, 0.96) 0%, rgba(9, 19, 36, 0.98) 100%);
+      border: 1.5px solid #eab308;
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .admin-announce-box.visible {
+      display: block;
+    }
+
+    .admin-announce-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .admin-announce-textarea {
+      width: 100%;
+      min-height: 64px;
+      border-radius: 10px;
+      border: 1px solid rgba(72, 145, 215, 0.45);
+      background: #060d18;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      outline: none;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .admin-announce-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #091322;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .notif-full-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notif-full-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: linear-gradient(165deg, rgba(16, 34, 62, 0.92) 0%, rgba(9, 19, 36, 0.97) 100%);
+      border: 1.5px solid rgba(72, 145, 215, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .notif-full-card.unread {
+      border-color: #22d3ee;
+      background: linear-gradient(165deg, rgba(20, 44, 78, 0.96) 0%, rgba(10, 22, 42, 0.98) 100%);
+    }
+
+    .notif-full-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #eab308;
+      background: #070f1d;
+      color: #f59e0b;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-full-body {
+      flex: 1;
+    }
+
+    .notif-full-text {
+      font-size: 13.5px;
+      color: #f8fafc;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .notif-full-time {
+      font-size: 11px;
+      color: #38bdf8;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    /* =================================================================
+       6. FULL PAGE CHAT SCREEN ("Muulize Admin" - Text, Image & Audio)
+       ================================================================= */
+    #chat-screen {
+      padding: 14px 14px 18px;
+      height: 100vh;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .chat-wrapper {
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chat-admin-selector {
+      display: none;
+      margin-bottom: 10px;
+      background: rgba(14, 30, 54, 0.95);
+      border: 1px solid #eab308;
+      border-radius: 12px;
+      padding: 8px 10px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-admin-selector.visible {
+      display: flex;
+    }
+
+    .chat-admin-selector label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+      white-space: nowrap;
+    }
+
+    .chat-admin-selector select {
+      flex: 1;
+      background: #060d18;
+      color: #ffffff;
+      border: 1px solid rgba(72, 145, 215, 0.45);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 4px 14px;
+    }
+
+    .chat-bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .chat-bubble-row.me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-bubble-row.other {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .rollover-view-switch{display:flex;gap:8px;margin:0 0 10px;justify-content:center}
+    .view-switch-btn{border:1px solid rgba(72,145,215,.5);background:#0b1a30;color:#cbd5e1;border-radius:10px;padding:8px 14px;font-weight:800;font-size:11px}
+    .view-switch-btn.active{background:linear-gradient(90deg,#0e7490,#0369a1);color:#fff;border-color:#38bdf8}
+    .rollover-box-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+    /* Day boxes match table-card look + challenge-card animations */
+    .rollover-day-box{
+      position:relative;
+      overflow:hidden;
+      min-width:0;
+      border:1.5px solid rgba(72,145,215,.62);
+      background:linear-gradient(180deg, rgba(14,30,54,.98) 0%, rgba(9,20,38,.99) 100%);
+      border-radius:15px;
+      padding:12px 10px;
+      text-align:center;
+      box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1);
+      transition:transform .22s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease;
+      animation:cardStaggerGlide .55s cubic-bezier(.22,1,.36,1) backwards;
+    }
+    .rollover-day-box:nth-child(1){animation-delay:.04s}
+    .rollover-day-box:nth-child(2){animation-delay:.08s}
+    .rollover-day-box:nth-child(3){animation-delay:.12s}
+    .rollover-day-box:nth-child(4){animation-delay:.16s}
+    .rollover-day-box:nth-child(5){animation-delay:.20s}
+    .rollover-day-box:nth-child(6){animation-delay:.24s}
+    .rollover-day-box:nth-child(7){animation-delay:.28s}
+    .rollover-day-box:nth-child(8){animation-delay:.32s}
+    .rollover-day-box:nth-child(9){animation-delay:.36s}
+    .rollover-day-box:nth-child(10){animation-delay:.40s}
+    .rollover-day-box::after{
+      content:'';
+      position:absolute;
+      top:-50%;
+      left:-80%;
+      width:55%;
+      height:200%;
+      background:linear-gradient(90deg,transparent,rgba(34,211,238,.1),rgba(234,179,8,.12),transparent);
+      transform:rotate(22deg);
+      animation:cardLightSweep 4.6s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .rollover-day-box:hover{
+      border-color:#eab308;
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 16px rgba(234,179,8,.2);
+    }
+    .rollover-day-box:active{transform:scale(.97)}
+    .rollover-day-box b{
+      display:block;
+      color:#60a5fa;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      margin-bottom:6px;
+    }
+    .rollover-day-box span{
+      display:block;
+      color:#e2e8f0;
+      font-size:11px;
+      font-weight:700;
+      margin:3px 0;
+    }
+    .rollover-day-box .box-potential{
+      color:#f59e0b;
+      font-weight:900;
+      font-size:14px;
+      text-shadow:0 0 12px rgba(245,158,11,.28);
+      margin:6px 0 4px;
+    }
+    .rollover-day-box .outcome-btn{
+      margin-top:6px;
+      max-width:100%;
+      width:100%;
+      border-radius:10px;
+      min-height:34px;
+    }
+    .chat-contact-header{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:8px;border-radius:14px;background:#10213a;border:1px solid rgba(72,145,215,.4)}
+    .chat-contact-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#075985;color:white;font-weight:900;border:2px solid #38bdf8;flex-shrink:0}
+    .chat-contact-avatar img{width:100%;height:100%;object-fit:cover}
+    .chat-contact-meta{display:flex;flex-direction:column;flex:1;min-width:0;color:#fff}
+    .chat-contact-meta small{font-size:10px;color:#94a3b8;margin-top:2px}
+    .chat-theme-btn{border:0;background:transparent;color:#fbbf24;font-size:21px;padding:5px}
+    .chat-input-bar{gap:5px;padding:6px 7px;background:#17212b;border:0;border-radius:24px}
+    .chat-media-btn{border:0;background:transparent;color:#cbd5e1;font-size:22px;width:34px;height:36px}
+    .photo-action{font-size:28px;color:#cbd5e1}
+    .chat-input-field{background:#263541;border-radius:22px;padding:10px 13px;color:#fff;font-size:14px}
+    .chat-send-btn{width:38px;height:38px;padding:0;border-radius:50%;font-size:17px;background:#0ea5e9;color:#fff}
+    .voice-action{background:#20c66b;color:#071b12;border-radius:50%;width:42px;height:42px}
+    .voice-action svg{width:23px;height:23px;fill:currentColor}
+    .chat-photo-msg{cursor:zoom-in}
+    .chat-bubble-row .chat-sender-line{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+    .chat-mini-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#1e3a5f}
+    .chat-read-status{font-size:10px;color:#bfdbfe;margin-left:5px}
+    #chat-screen.chat-theme-white{background:#f1f5f9;color:#0f172a}
+    #chat-screen.chat-theme-white .chat-contact-header,#chat-screen.chat-theme-white .chat-input-bar{background:#fff;border:1px solid #cbd5e1}
+    #chat-screen.chat-theme-white .chat-contact-meta{color:#0f172a}
+    #chat-screen.chat-theme-white .chat-input-field{background:#edf2f7;color:#0f172a}
+    #chat-screen.chat-theme-normal{background:#0b1220}
+    .chat-theme-black .chat-contact-header,.chat-theme-black .chat-input-bar{background:#000;border-color:#333}
+    .chat-sender-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-bottom: 3px;
+      padding: 0 4px;
+    }
+
+    .chat-bubble {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .chat-bubble img.chat-photo-msg {
+      max-width: 210px;
+      max-height: 220px;
+      border-radius: 10px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .chat-bubble audio.chat-audio-msg {
+      width: 210px;
+      height: 36px;
+      display: block;
+    }
+
+    .chat-bubble-row.me .chat-bubble {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    .chat-bubble-row.other .chat-bubble {
+      background: linear-gradient(165deg, rgba(18, 36, 66, 0.96) 0%, rgba(10, 21, 40, 0.98) 100%);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #f8fafc;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-time-tag {
+      font-size: 9.5px;
+      color: #64748b;
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(165deg, rgba(16, 34, 62, 0.98) 0%, rgba(9, 19, 36, 0.99) 100%);
+      border: 1.5px solid rgba(72, 145, 215, 0.5);
+      border-radius: 999px;
+      padding: 5px 6px 5px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .chat-media-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(72, 145, 215, 0.45);
+      background: rgba(6, 13, 24, 0.85);
+      color: #38bdf8;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-media-btn.recording {
+      background: #ef4444;
+      border-color: #fca5a5;
+      color: #ffffff;
+      animation: pulseRecord 0.9s ease-in-out infinite;
+    }
+
+    @keyframes pulseRecord {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .chat-input-field {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .chat-input-field::placeholder {
+      color: #94a3b8;
+    }
+
+    .chat-send-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #091322;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =================================================================
+       MODALS (Admin Password & Users Directory)
+       ================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 18, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: uniqueScreenEntrance 0.22s ease forwards;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(165deg, #10223e 0%, #091324 100%);
+      border: 1.5px solid #eab308;
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(234, 179, 8, 0.2);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #94a3b8;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .modal-title span {
+      color: #f59e0b;
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .admin-pass-field {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(72, 145, 215, 0.55);
+      background: #060d18;
+      color: #fde047;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .admin-pass-field:focus {
+      border-color: #eab308;
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
+    }
+
+    .admin-error-msg {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      animation: shakeError 0.32s ease;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .modal-primary-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #091322;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .users-list {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .user-row-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 13, 24, 0.85);
+      border: 1px solid rgba(72, 130, 195, 0.35);
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+
+    .user-row-card:hover {
+      border-color: #eab308;
+    }
+
+    .user-row-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid #eab308;
+      background: #0e223d;
+      color: #f59e0b;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-row-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-row-info {
+      flex: 1;
+    }
+
+    .user-row-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .user-row-meta {
+      font-size: 10.5px;
+      color: #34d399;
+      margin-top: 2px;
+    }
+
+    /* Floating FB-Style Live Toast Banner */
+    .fb-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      width: calc(100% - 28px);
+      max-width: 380px;
+      background: linear-gradient(135deg, #0f2544 0%, #091526 100%);
+      border: 1.5px solid #22d3ee;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(34, 211, 238, 0.35);
+      z-index: 1500;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .fb-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .fb-toast-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #eab308;
+      background: #070f1d;
+      color: #f59e0b;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fb-toast-content {
+      flex: 1;
+    }
+
+    .fb-toast-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #22d3ee;
+      text-transform: uppercase;
+    }
+
+    .fb-toast-msg {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 1px;
+    }
+
+    /* Challenge chooser:
+       BOXES = full-width stacked cards (pic 1)
+       TABLE = 2-column compact grid (pic 2) */
+    .challenge-view-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:9px 11px;border:1px solid rgba(56,189,248,.25);border-radius:15px;background:rgba(7,18,34,.78)}
+    .challenge-view-tools span{font-size:11px;font-weight:800;color:#cbd5e1;letter-spacing:.5px}
+    .challenge-view-switch{display:flex;gap:6px}
+    .challenge-view-btn{border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:8px 12px;background:#10233c;color:#cbd5e1;font-size:11px;font-weight:900}
+    .challenge-view-btn.active{background:linear-gradient(135deg,#0891b2,#2563eb);border-color:#67e8f9;color:#fff;box-shadow:0 5px 16px #0284c755}
+
+    /* BOXES VIEW — full-width cards */
+    #challengeCards{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    #challengeCards .challenge-card{
+      position:relative;
+      overflow:hidden;
+      margin:0;
+      min-height:0;
+      padding:16px 15px;
+      text-align:left;
+      border-radius:18px;
+      border:1.5px solid rgba(72,145,215,.48);
+      background:linear-gradient(165deg, rgba(16,34,62,.94) 0%, rgba(9,19,36,.98) 100%);
+      box-shadow:0 10px 26px rgba(0,0,0,.48);
+      transition:transform .22s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease;
+      animation:cardStaggerGlide .55s cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #challengeCards .challenge-card:nth-child(1){animation-delay:.05s}
+    #challengeCards .challenge-card:nth-child(2){animation-delay:.13s}
+    #challengeCards .challenge-card:nth-child(3){animation-delay:.21s}
+    #challengeCards .challenge-card:nth-child(4){animation-delay:.29s}
+    #challengeCards .challenge-card::after{
+      content:'';
+      position:absolute;
+      top:-50%;
+      left:-80%;
+      width:55%;
+      height:200%;
+      background:linear-gradient(90deg,transparent,rgba(34,211,238,.11),rgba(234,179,8,.14),transparent);
+      transform:rotate(22deg);
+      animation:cardLightSweep 4.6s ease-in-out infinite;
+      pointer-events:none;
+    }
+    #challengeCards .challenge-card:hover{
+      border-color:#eab308;
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 18px rgba(234,179,8,.22);
+    }
+    #challengeCards .challenge-card:active{transform:scale(.97)}
+    #challengeCards .card-top-row{
+      display:flex;
+      flex-direction:row;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-bottom:5px;
+    }
+    #challengeCards .card-title{
+      font-size:15px;
+      font-weight:900;
+      letter-spacing:.35px;
+      text-transform:none;
+      color:#ffffff;
+      line-height:1.2;
+    }
+    #challengeCards .card-badge{font-size:10px;padding:3px 9px;flex-shrink:0}
+    #challengeCards .card-odds-big{
+      font-size:28px;
+      font-weight:900;
+      color:#f59e0b;
+      text-shadow:0 0 14px rgba(245,158,11,.32);
+      margin:2px 0 10px;
+      text-align:left;
+    }
+    #challengeCards .card-odds-big small{
+      display:inline;
+      font-size:12px;
+      color:#94a3b8;
+      font-weight:700;
+      margin-left:4px;
+    }
+    #challengeCards .card-stats-bar{
+      display:flex;
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:8px 12px;
+      background:rgba(6,13,24,.78);
+      border:1px solid rgba(72,130,195,.28);
+      border-radius:10px;
+    }
+    #challengeCards .stat-box{padding:0;background:transparent;width:auto}
+    #challengeCards .stat-label{font-size:9.5px}
+    #challengeCards .stat-val{font-size:13px;font-weight:800}
+    #challengeCards .card-arrow{
+      display:block;
+      font-size:18px;
+      font-weight:800;
+      color:#38bdf8;
+      animation:arrowNudge 1.6s ease-in-out infinite;
+    }
+
+    /* TABLE VIEW — 2-column compact grid (pic 2) */
+    #challengeCards.challenge-grid-2col{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    #challengeCards.challenge-grid-2col .challenge-card{
+      padding:12px 10px;
+      text-align:center;
+      border-radius:15px;
+    }
+    #challengeCards.challenge-grid-2col .card-top-row{
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      margin-bottom:4px;
+    }
+    #challengeCards.challenge-grid-2col .card-title{
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      color:#60a5fa;
+      line-height:1.25;
+      text-align:center;
+    }
+    #challengeCards.challenge-grid-2col .card-badge{font-size:9px;padding:2px 7px}
+    #challengeCards.challenge-grid-2col .card-odds-big{
+      font-size:22px;
+      margin:4px 0 8px;
+      text-align:center;
+    }
+    #challengeCards.challenge-grid-2col .card-odds-big small{
+      display:block;
+      font-size:10px;
+      margin:2px 0 0;
+    }
+    #challengeCards.challenge-grid-2col .card-stats-bar{
+      flex-direction:column;
+      gap:6px;
+      padding:8px;
+    }
+    #challengeCards.challenge-grid-2col .stat-box{width:100%}
+    #challengeCards.challenge-grid-2col .stat-label{font-size:9px}
+    #challengeCards.challenge-grid-2col .stat-val{font-size:12px}
+    #challengeCards.challenge-grid-2col .card-arrow{display:none}
+
+    @keyframes challengeFloat{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .challenge-table-wrap{display:none!important;overflow-x:auto;border:1px solid rgba(56,189,248,.3);border-radius:16px;background:rgba(7,18,34,.92);box-shadow:0 12px 24px #0005}
+    .challenge-table{width:100%;border-collapse:collapse;min-width:310px}
+    .challenge-table th{padding:12px 9px;text-align:left;font-size:10px;color:#67e8f9;background:#102944;letter-spacing:.5px}
+    .challenge-table td{padding:13px 9px;border-top:1px solid rgba(148,163,184,.13);font-size:11px;color:#e2e8f0;font-weight:700}
+    .challenge-table tr{cursor:pointer;transition:background .2s}
+    .challenge-table tr:active{background:#164e63}
+    .challenge-table .open-label{color:#fbbf24;text-align:right;white-space:nowrap}
+    .install-mini-footer{display:flex;justify-content:center;margin:22px auto 5px;padding-bottom:5px}
+    .install-mini-footer button{font-size:10px!important;padding:7px 12px!important;min-height:30px;border-radius:999px!important;opacity:.78;box-shadow:none!important;background:rgba(15,32,54,.8)!important;border:1px solid rgba(148,163,184,.25)!important;color:#cbd5e1!important}
+    .settings-screen{padding:16px 14px 35px;}
+    .settings-wrap{width:100%;max-width:430px;position:relative;z-index:1}
+    .settings-hero{padding:19px;border-radius:20px;background:linear-gradient(135deg,#12375b,#10172b 75%);border:1px solid rgba(56,189,248,.3);margin:10px 0 16px;box-shadow:0 12px 25px #0005}
+    .settings-hero h2{margin:0 0 5px;color:#f8fafc;font-size:21px}.settings-hero p{margin:0;color:#9fb4ca;font-size:11px}
+    .settings-group{padding:14px;margin:12px 0;border:1px solid rgba(72,145,215,.25);border-radius:17px;background:rgba(10,24,43,.92);box-shadow:0 8px 20px #0003}
+    .settings-group h3{margin:0 0 10px;color:#67e8f9;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-top:1px solid rgba(148,163,184,.12)}
+    .setting-row:first-of-type{border-top:0}.setting-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.setting-copy strong{font-size:12px;color:#f1f5f9}.setting-copy small{font-size:10px;color:#94a3b8;line-height:1.4}
+    .setting-control{flex-shrink:0}.setting-select{max-width:140px;padding:8px 10px;border-radius:10px;border:1px solid #31516f;background:#0c1d32;color:#f8fafc;font-size:11px}
+    .setting-switch{width:43px;height:25px;appearance:none;border-radius:99px;background:#334155;position:relative;outline:none;transition:.2s;cursor:pointer}.setting-switch:checked{background:#0891b2}.setting-switch:before{content:'';position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}.setting-switch:checked:before{transform:translateX(18px)}
+    .settings-action{width:100%;padding:11px;border:1px solid rgba(56,189,248,.3);border-radius:12px;background:#102944;color:#e0f2fe;font-size:11px;font-weight:800;margin-top:8px}
+    body.jr-light{background:#edf3f9!important;color:#102033!important}body.jr-light .screen{color:#102033}body.jr-light .hub-topbar,body.jr-light .hub-bottombar,body.jr-light .settings-group,body.jr-light .challenge-table-wrap{background:#fff;color:#102033;border-color:#cbd5e1}body.jr-light .settings-group strong,body.jr-light .challenge-table td{color:#102033}body.jr-light .settings-hero{background:linear-gradient(135deg,#dbeafe,#f8fafc)}body.jr-light .settings-hero h2{color:#102033}body.jr-light .challenge-view-tools{background:#fff}body.jr-light .challenge-view-tools span{color:#334155}
+    body.jr-black{background:#000!important}body.jr-black .hub-topbar,body.jr-black .hub-bottombar,body.jr-black .settings-group,body.jr-black .challenge-table-wrap{background:#050505;border-color:#27272a}body.jr-black #challengeCards .challenge-card,body.jr-black .rollover-day-box{background:linear-gradient(145deg,#101010,#030303);border-color:#333}
+    .settings-top-btn{font-size:17px}
+    body.jr-no-animations *,body.jr-no-animations *:before,body.jr-no-animations *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    @media(min-width:520px){#challengeCards{grid-template-columns:repeat(2,minmax(0,1fr))}.challenge-table-wrap{max-width:100%}}
+
+  </style>
+</head>
+<body>
+
+  <!-- UNIQUE MOVING OUTING ORBIT RING -->
+  <div class="moving-outing-orbit"></div>
+
+  <!-- 1.20s PAGE-TO-PAGE TRANSITION LOADER -->
+  <div id="pageLoaderOverlay" class="page-loader-overlay">
+    <div class="loader-ring-wrap">
+      <div class="gold-spinner"></div>
+      <div class="loader-center-j">J</div>
+    </div>
+    <div class="page-loader-text" id="pageLoaderText">Inapakia...</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- LIVE FACEBOOK-STYLE NOTIFICATION TOAST -->
+  <div id="fbToast" class="fb-toast" onclick="openNotificationsPage()">
+    <div class="fb-toast-logo">J</div>
+    <div class="fb-toast-content">
+      <div class="fb-toast-title">J ROLLOVERS • TAARIFA MPYA</div>
+      <div class="fb-toast-msg" id="fbToastMsg">Mkeka mpya umewekwa!</div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       SCREEN 1: WELCOME PAGE
+       ================================================================= -->
+  <section id="welcome-screen" class="screen active">
+    <div class="mesh-bg">
+      <div class="orb-magenta"></div>
+      <div class="orb-cyan"></div>
+      <div class="orb-navy"></div>
+    </div>
+
+    <div class="welcome-top-badge">
+      <div class="j-emblem">J</div>
+    </div>
+
+    <div class="welcome-center">
+      <h1 class="welcome-title">
+        Welcome to
+        <span class="welcome-brand">J ROLLOVERS</span>
+      </h1>
+      <p class="welcome-sub">
+        Chagua challenge yako ya siku 10, siku 5, au siku 3 na uanze kufuatilia mwenendo wa rollover yako.
+      </p>
+    </div>
+
+    <div class="welcome-bottom">
+      <button class="get-started-btn" onclick="handleGetStarted()">
+        <span>Get Started</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       SCREEN 2: PROFILE PAGE (Shown Once for New Users / Edit Inside App)
+       ================================================================= -->
+  <section id="profile-setup-screen" class="screen">
+    <div class="mesh-bg">
+      <div class="orb-magenta"></div>
+      <div class="orb-cyan"></div>
+      <div class="orb-navy"></div>
+    </div>
+
+    <div class="welcome-top-badge">
+      <div class="j-emblem">J</div>
+    </div>
+
+    <div class="welcome-center">
+      <h2 class="welcome-title" style="font-size: 28px;" id="profileHeadingTop">
+        Sajili
+        <span class="welcome-brand" style="font-size: 26px;" id="profileHeadingSub">PROFILE YAKO</span>
+      </h2>
+      <p class="welcome-sub" style="margin-top: 6px;" id="profileSubText">
+        Chagua picha kutoka kwenye storage ya simu na weka jina lako ili kuendelea.
+      </p>
+
+      <div class="profile-frame-stage">
+        <label class="setup-avatar-picker" title="Chagua Picha Kwenye Storage">
+          <img id="setupPreviewImg" alt="Profile Preview" />
+          <div class="setup-avatar-placeholder" id="setupPlaceholder">
+            <span class="add-icon">+</span>
+            <span>Add Picture</span>
+          </div>
+          <input
+            type="file"
+            id="setupPhotoInput"
+            accept="image/*"
+            style="display:none;"
+            onchange="handleSetupPhoto(this)"
+          />
+        </label>
+
+        <button
+          type="button"
+          class="side-camera-btn"
+          title="Chagua Picha Kwenye Storage"
+          onclick="document.getElementById('setupPhotoInput').click()"
+        >
+          📷
+        </button>
+      </div>
+
+      <input
+        type="text"
+        id="setupNameInput"
+        class="setup-name-input"
+        placeholder="Andika jina lako..."
+        maxlength="20"
+        oninput="clearProfileValidation()"
+      />
+
+      <div id="profileValidationMsg" class="profile-validation-msg">
+        Tafadhali weka picha ya profile na jina lako kwanza!
+      </div>
+
+      <button type="button" id="cancelEditProfileBtn" class="cancel-edit-btn" onclick="goToHub()">
+        Rudi Kwenye Hub
+      </button>
+    </div>
+
+    <div class="welcome-bottom">
+      <button class="get-started-btn" onclick="saveProfileAndProceed()">
+        <span>Save</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       SCREEN 3: CHALLENGE HUB
+       ================================================================= -->
+  <section id="hub-screen" class="screen">
+    <div class="mesh-bg">
+      <div class="orb-magenta" style="opacity: 0.45;"></div>
+      <div class="orb-cyan" style="opacity: 0.35;"></div>
+    </div>
+
+
+
+    <div class="hub-container">
+      <div class="hub-header">
+        <h2>CHAGUA <span>ROLLOVER</span></h2>
+        <p>Start limit ni 1,000 TSH • Unaweza kubadilisha mtaji wako</p>
+      </div>
+
+      <div class="challenge-view-tools">
+        <span>CHALLENGE VIEW</span>
+        <div class="challenge-view-switch">
+          <button type="button" class="challenge-view-btn active" id="challengeBoxesBtn" onclick="setChallengeChooserView('boxes')">▦ Boxes</button>
+          <button type="button" class="challenge-view-btn" id="challengeTableBtn" onclick="setChallengeChooserView('table')">☷ Table</button>
+        </div>
+      </div>
+      <div id="challengeCards">
+      <!-- 1. 10-DAY CHALLENGE (2.00 ODDS) -->
+      <div class="challenge-card" onclick="openChallenge('10day')">
+        <div class="card-top-row">
+          <div class="card-title">10-DAY CHALLENGE</div>
+          <span class="card-badge badge-cyan">J ROLLOVER</span>
+        </div>
+        <div class="card-odds-big">2.00 <small>Odds / Siku</small></div>
+        <div class="card-stats-bar">
+          <div class="stat-box">
+            <span class="stat-label">Starting Amount</span>
+            <span class="stat-val" id="hub-10-stake">1,000 TSH</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lengo Siku 10</span>
+            <span class="stat-val target" id="hub-10-target">1,024,000 TSH</span>
+          </div>
+          <div class="card-arrow">&rarr;</div>
+        </div>
+      </div>
+
+      <!-- 2. 10-DAY SAFE CHALLENGE (1.50+ ODDS) -->
+      <div class="challenge-card" onclick="openChallenge('10day_150')">
+        <div class="card-top-row">
+          <div class="card-title">10-DAY SAFE CHALLENGE</div>
+          <span class="card-badge badge-purple">1.50+ ROLLOVER</span>
+        </div>
+        <div class="card-odds-big">1.50+ <small>Odds / Siku</small></div>
+        <div class="card-stats-bar">
+          <div class="stat-box">
+            <span class="stat-label">Starting Amount</span>
+            <span class="stat-val" id="hub-10-150-stake">1,000 TSH</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lengo Siku 10</span>
+            <span class="stat-val target" id="hub-10-150-target">57,665 TSH</span>
+          </div>
+          <div class="card-arrow">&rarr;</div>
+        </div>
+      </div>
+
+      <!-- 3. 5-DAY CHALLENGE (3.00+ ODDS) -->
+      <div class="challenge-card" onclick="openChallenge('5day')">
+        <div class="card-top-row">
+          <div class="card-title">5-DAY CHALLENGE</div>
+          <span class="card-badge badge-emerald">3+ ROLLOVER</span>
+        </div>
+        <div class="card-odds-big">3.00+ <small>Odds / Siku</small></div>
+        <div class="card-stats-bar">
+          <div class="stat-box">
+            <span class="stat-label">Starting Amount</span>
+            <span class="stat-val" id="hub-5-stake">1,000 TSH</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lengo Siku 5</span>
+            <span class="stat-val target" id="hub-5-target">243,000 TSH</span>
+          </div>
+          <div class="card-arrow">&rarr;</div>
+        </div>
+      </div>
+
+      <!-- 4. 3-DAY CHALLENGE (5.00+ ODDS) -->
+      <div class="challenge-card" onclick="openChallenge('3day')">
+        <div class="card-top-row">
+          <div class="card-title">3-DAY CHALLENGE</div>
+          <span class="card-badge badge-gold">5 ROLLOVER</span>
+        </div>
+        <div class="card-odds-big">5.00+ <small>Odds / Siku</small></div>
+        <div class="card-stats-bar">
+          <div class="stat-box">
+            <span class="stat-label">Starting Amount</span>
+            <span class="stat-val" id="hub-3-stake">1,000 TSH</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lengo Siku 3</span>
+            <span class="stat-val target" id="hub-3-target">125,000 TSH</span>
+          </div>
+          <div class="card-arrow">&rarr;</div>
+        </div>
+      </div>
+
+      </div>
+      <div class="challenge-table-wrap" id="challengeTableView">
+        <table class="challenge-table">
+          <thead><tr><th>CHALLENGE</th><th>ODDS</th><th>SIKU</th><th></th></tr></thead>
+          <tbody>
+            <tr onclick="openChallenge('10day')"><td>10-Day Challenge</td><td>2.00</td><td>10</td><td class="open-label">Fungua ›</td></tr>
+            <tr onclick="openChallenge('10day_150')"><td>10-Day Safe</td><td>1.50+</td><td>10</td><td class="open-label">Fungua ›</td></tr>
+            <tr onclick="openChallenge('5day')"><td>5-Day Challenge</td><td>3.00+</td><td>5</td><td class="open-label">Fungua ›</td></tr>
+            <tr onclick="openChallenge('3day')"><td>3-Day Challenge</td><td>5.00+</td><td>3</td><td class="open-label">Fungua ›</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="install-mini-footer"><button id="installMiniAppBtn" type="button" onclick="installMiniApp()">＋ Install Mini App</button></div>
+
+      <button class="back-welcome-link" onclick="goToWelcome()">&larr; Rudi Kwenye Welcome</button>
+    </div>
+
+  </section>
+
+  <!-- =================================================================
+       SCREEN 4: TRACKER + APPLY BUTTON
+       ================================================================= -->
+  <section id="tracker-screen" class="screen">
+    <div class="container">
+
+      <div class="tracker-topbar">
+        <button class="nav-back-btn" onclick="goToHub()">
+          <span>&larr;</span> Challenge
+        </button>
+
+        <div class="stake-control">
+          <label for="baseStakeInput">Start:</label>
+          <input 
+            type="number" 
+            id="baseStakeInput" 
+            min="1000" 
+            step="500" 
+            value="1000" 
+            oninput="updateBaseStake(this.value)"
+            onblur="enforceMinStake(this)"
+          />
+        </div>
+
+        <button class="mode-pill-btn" id="trackerAdminBtn" onclick="handleAdminButtonClick()">
+          Admin
+        </button>
+
+        <button class="reset-btn locked-hidden" id="resetBtn" onclick="resetCurrentChallenge()">
+          Reset
+        </button>
+      </div>
+
+      <!-- Admin Apply Bar (Sends notifications only when Apply is clicked) -->
+      <div class="admin-apply-bar" id="adminApplyBar">
+        <span class="pending-changes-label" id="pendingChangesLabel">Mabadiliko yapo tayari</span>
+        <button class="apply-changes-btn" onclick="applyAdminChanges()">Apply</button>
+      </div>
+
+      <!-- CAPTURE AREA -->
+      <div id="capture-area">
+
+        <div class="title-wrap">
+          <div class="title-banner">
+            <h1>
+              <span class="prefix" id="bannerPrefix">J</span>
+              <span class="rollover"> ROLLOVER</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="rollover-view-switch" aria-label="Muonekano wa rollover">
+          <button type="button" id="tableViewBtn" class="view-switch-btn active" onclick="setRolloverView('table')">☷ Jedwali</button>
+          <button type="button" id="boxViewBtn" class="view-switch-btn" onclick="setRolloverView('boxes')">▦ Viboksi</button>
+        </div>
+        <div class="table-card" id="rolloverTableView">
+          <table>
+            <thead>
+              <tr>
+                <th>DAY</th>
+                <th>STAKE<br/>(TSH)</th>
+                <th>ODDS</th>
+                <th>POTENTIAL<br/>WIN (TSH)</th>
+                <th>OUTCOME</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="rollover-box-grid" id="rolloverBoxView" style="display:none;"></div>
+
+        <div class="legend">
+          <span><div class="dot empty"></div> EMPTY</span>
+          <span><div class="dot win"></div> WIN</span>
+          <span><div class="dot pending"></div> PENDING</span>
+          <span><div class="dot lose"></div> LOSE</span>
+        </div>
+
+        <div class="booking-wrap">
+          <div class="sportbet-circle-box">
+            <div class="sportbet-circle" aria-label="SPORTBET Circular Logo">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M27.5 15.5H41.5C44.2614 15.5 46.5 17.7386 46.5 20.5V22.5H29.5C27.2909 22.5 25.5 24.2909 25.5 26.5C25.5 28.7091 27.2909 30.5 29.5 30.5H39.5C43.6421 30.5 47 33.8579 47 38V41.5C47 45.0899 44.0899 48 40.5 48H22.5C19.7386 48 17.5 45.7614 17.5 43V40.5H37.5C39.1569 40.5 40.5 39.1569 40.5 37.5C40.5 35.8431 39.1569 34.5 37.5 34.5H27C22.3056 34.5 18.5 30.6944 18.5 26V24.5C18.5 19.5294 22.5294 15.5 27.5 15.5Z" fill="#FFFFFF"/>
+                <circle cx="51" cy="18.5" r="3.4" fill="#FFFFFF"/>
+                <circle cx="13" cy="44.5" r="3.4" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="sportbet-caption">SPORTBET</span>
+          </div>
+
+          <div class="booking-content">
+            <div class="booking-label" id="bookingLabel">Booking Code (Admin Only)</div>
+            <input 
+              type="text" 
+              class="booking-input" 
+              id="bookingCode" 
+              placeholder="ADMIN CODE" 
+              maxlength="12"
+              autocomplete="off"
+              spellcheck="false"
+              readonly
+            />
+            <div class="booking-export-text" id="bookingExportText"></div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div id="footerTags">#JRollover &nbsp;&bull;&nbsp; #10DayChallenge</div>
+          <div class="responsible">GAMBLE RESPONSIBLY</div>
+          <div id="footerSummary">Full Rollover &bull; Odds 2.00 &bull; 10 Days</div>
+        </div>
+
+      </div>
+
+      <button class="download-btn" id="downloadBtn" onclick="downloadImage()">
+        📥 Download Picha
+      </button>
+
+    </div>
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="settings-screen" class="screen settings-screen">
+    <div class="mesh-bg"><div class="orb-magenta" style="opacity:.25"></div><div class="orb-cyan" style="opacity:.25"></div></div>
+    <div class="settings-wrap">
+      <div class="fullpage-header"><button class="nav-back-btn" onclick="goToHub()">← Rudi</button><div class="fullpage-title">APP <span>SETTINGS</span></div><div style="width:50px"></div></div>
+      <div class="settings-hero"><h2>⚙️ J ROLLOVERS</h2><p>Dhibiti muonekano, taarifa na ruhusa za Mini App yako.</p></div>
+      <div class="settings-group"><h3>Muonekano</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>App Theme</strong><small>Chagua muonekano unaopendelea</small></div><select class="setting-select setting-control" id="appThemeSelect" onchange="setAppTheme(this.value)"><option value="dark">Dark</option><option value="light">White</option><option value="black">Black</option><option value="system">System</option></select></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Animations</strong><small>Washa au zima miondoko ya app</small></div><input class="setting-switch setting-control" id="animationsToggle" type="checkbox" checked onchange="saveAppSetting('animations',this.checked)"></div>
+      </div>
+      <div class="settings-group"><h3>Notifications</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>Push Notifications</strong><small>Ruhusu taarifa kuonekana hata app ikiwa nyuma</small></div><input class="setting-switch setting-control" id="pushToggle" type="checkbox" onchange="requestPushPermission(this.checked)"></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Notification Sound</strong><small>Sauti ya ndani ya app inapofunguliwa</small></div><input class="setting-switch setting-control" id="soundToggle" type="checkbox" checked onchange="saveAppSetting('sound',this.checked)"></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Vibration</strong><small>Tetemeko pale simu inapounga mkono</small></div><input class="setting-switch setting-control" id="vibrationToggle" type="checkbox" checked onchange="saveAppSetting('vibration',this.checked)"></div>
+        <button class="settings-action" onclick="testAppAlert()">▶ Jaribu Sauti na Vibration</button>
+        <button class="settings-action" onclick="openSystemNotificationSettings()">🔔 Ruhusa za Notification za Simu</button>
+      </div>
+      <div class="settings-group"><h3>Ruhusa za kifaa</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>Camera / Picha</strong><small>Ruhusa huombwa unapochagua kupiga au kutuma picha</small></div><span class="setting-control" style="font-size:10px;color:#94a3b8">On demand</span></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Microphone</strong><small>Ruhusa huombwa unapoanza kurekodi voice note</small></div><span class="setting-control" style="font-size:10px;color:#94a3b8">On demand</span></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Storage / Files</strong><small>Chagua picha na mafaili kupitia file picker ya simu</small></div><span class="setting-control" style="font-size:10px;color:#94a3b8">On demand</span></div>
+      </div>
+      <div class="settings-group"><h3>Mini App</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>Install status</strong><small id="installStatusText">Tumia kitufe kidogo cha Install chini ya Home Page</small></div><span style="color:#67e8f9;font-size:11px;font-weight:800">PWA</span></div>
+        <button class="settings-action" onclick="installMiniApp()">＋ Install / Add to Home Screen</button>
+        <button class="settings-action" onclick="clearAppCachePrompt()">↻ Refresh App Data</button>
+      </div>
+      <div class="settings-group"><h3>About</h3><div class="setting-row"><div class="setting-copy"><strong>J ROLLOVERS Mini App</strong><small>Web app • Version 2.1</small></div><span style="color:#22c55e;font-size:10px">● Active</span></div></div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       SCREEN 5: FULL PAGE NOTIFICATIONS + ADMIN ANNOUNCEMENT BOX
+       ================================================================= -->
+  <section id="notifications-screen" class="screen">
+    <div class="mesh-bg">
+      <div class="orb-magenta" style="opacity: 0.35;"></div>
+      <div class="orb-cyan" style="opacity: 0.3;"></div>
+    </div>
+
+    <div class="container">
+      <div class="fullpage-header">
+        <button class="nav-back-btn" onclick="goToHub()">
+          <span>&larr;</span> Rudi
+        </button>
+        <div class="fullpage-title">TAARIFA <span>(NOTIFICATIONS)</span></div>
+        <div style="width: 62px;"></div>
+      </div>
+
+      <div class="admin-announce-box" id="notificationPermissionBox" style="display:none;">
+        <label class="admin-announce-label">🔔 Ruhusa ya taarifa kwa watumiaji</label>
+        <p style="font-size:12px;color:#cbd5e1;margin:0 0 9px;">Zima: hakuna toast, mlio, vibration au notification. Washa: taarifa zitatumwa tu baada ya Admin kubonyeza Apply.</p>
+        <button class="admin-announce-btn" id="notificationPermissionBtn" onclick="toggleAdminNotifications()">Washa taarifa</button>
+      </div>
+
+      <div class="admin-announce-box" id="adminAnnounceBox">
+        <label class="admin-announce-label" for="adminAnnouncementInput">
+          📢 Weka Tangazo Jipya kwa Watumiaji Wote:
+        </label>
+        <textarea
+          id="adminAnnouncementInput"
+          class="admin-announce-textarea"
+          placeholder="Andika tangazo, update au taarifa ya mkeka hapa..."
+        ></textarea>
+        <button class="admin-announce-btn" onclick="publishAdminAnnouncement()">
+          Apply Tangazo
+        </button>
+      </div>
+
+      <div class="notif-full-list" id="notifFullListContainer"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       SCREEN 6: FULL PAGE CHAT ("Muulize Admin" - Text, Photo & Audio Only)
+       ================================================================= -->
+  <section id="chat-screen" class="screen">
+    <div class="mesh-bg">
+      <div class="orb-magenta" style="opacity: 0.35;"></div>
+      <div class="orb-cyan" style="opacity: 0.3;"></div>
+    </div>
+
+    <div class="chat-wrapper">
+      <div class="fullpage-header">
+        <button class="nav-back-btn" onclick="goToHub()">
+          <span>&larr;</span> Rudi
+        </button>
+        <div class="fullpage-title">Muulize <span>Admin</span></div>
+        <div style="width: 62px;"></div>
+      </div>
+
+      <div class="chat-contact-header" id="chatContactHeader">
+        <div class="chat-contact-avatar" id="chatContactAvatar">J</div>
+        <div class="chat-contact-meta"><strong id="chatContactName">Admin</strong><small>J ROLLOVERS • Chat</small></div>
+        <button type="button" class="chat-theme-btn" onclick="cycleChatTheme()" title="Badili theme">◐</button>
+      </div>
+      <div class="chat-admin-selector" id="chatAdminSelector">
+        <label for="chatUserSelect">Chagua Mtumiaji:</label>
+        <select id="chatUserSelect" onchange="syncChatContactHeader();renderChatMessages()"></select>
+      </div>
+
+      <div class="chat-messages-area" id="chatMessagesArea"></div>
+
+      <!-- WhatsApp-style Input: Photo (image/* only) + Voice Note (audio) + Text -->
+      <form class="chat-input-bar" onsubmit="sendChatTextMessage(event)">
+        <label class="chat-media-btn photo-action" title="Tuma picha">＋
+          <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="handleChatPhotoUpload(this)" />
+        </label>
+        <input type="text" id="chatMessageInput" class="chat-input-field" placeholder="Message..." autocomplete="off" />
+        <button type="submit" class="chat-send-btn" aria-label="Tuma ujumbe">➤</button>
+        <button type="button" class="chat-media-btn voice-action" id="voiceRecordBtn" title="Rekodi voice note" onclick="toggleVoiceRecording()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 10a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.93V22h2v-3.07A7 7 0 0 0 19 12Z"/></svg>
+        </button>
+        <input type="file" id="chatAudioFallbackInput" accept="audio/*" style="display:none;" onchange="handleChatAudioFileUpload(this)" />
+      </form>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       MODAL 1: ADMIN PASSWORD (Clean Box Only, No Number Buttons)
+       ================================================================= -->
+  <div id="adminLoginModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-x" onclick="closeModal('adminLoginModal')">&times;</button>
+      <div class="j-emblem" style="width: 54px; height: 54px; font-size: 28px; margin: 0 auto 10px;">J</div>
+      <div class="modal-title">ADMIN <span>ACCESS</span></div>
+      <div class="modal-sub">Weka password ya Admin ili kuendelea</div>
+
+      <input
+        type="password"
+        id="adminPasswordInput"
+        class="admin-pass-field"
+        placeholder="••••"
+        maxlength="10"
+        onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+      />
+
+      <div id="adminErrorMsg" class="admin-error-msg">Unazingua!</div>
+
+      <button class="modal-primary-btn" onclick="verifyAdminPassword()">
+        Ingia Admin
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 2: ADMIN USERS DIRECTORY & PROFILE VIEWER
+       ================================================================= -->
+  <div id="usersModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 380px;">
+      <button class="modal-close-x" onclick="closeModal('usersModal')">&times;</button>
+      <div class="modal-title">WATU <span>WALIOPO</span></div>
+      <div class="modal-sub">Bofya mtu kuona profile yake kamili</div>
+
+      <div class="users-list" id="usersListContainer"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 3: SINGLE USER PROFILE INSPECTOR (For Admin)
+       ================================================================= -->
+  <div id="userDetailModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-x" onclick="closeModal('userDetailModal')">&times;</button>
+      <div class="setup-avatar-picker" style="cursor: default; margin: 6px auto 12px;">
+        <img id="inspectUserImg" alt="User Profile" />
+        <div class="setup-avatar-placeholder" id="inspectUserInitial" style="font-size: 36px; font-weight: 900;">J</div>
+      </div>
+      <div class="modal-title" id="inspectUserName">Jina la Mtumiaji</div>
+      <div class="modal-sub" id="inspectUserJoined">Aliingia: Leo</div>
+      <button class="modal-primary-btn" onclick="closeModal('userDetailModal')">Funga</button>
+    </div>
+  </div>
+
+  <script>
+    // =================================================================
+    // ADMIN PASSWORD & CONFIGURATION
+    // =================================================================
+    const ADMIN_PASSWORD = '6181';
+    const MIN_START_LIMIT = 1000;
+    const PAGE_TRANSITION_MS = 1200; // 1.20 seconds
+    let isAdminUnlocked = false;
+    let isEditingInsideApp = false;
+    let tempSetupAvatar = '';
+    let hasUnappliedAdminChanges = false;
+    let lastPublishedCode = '';
+    let mediaRecorderInstance = null;
+    let recordedAudioChunks = [];
+
+    const CHALLENGES = {
+      '10day': {
+        id: '10day',
+        label: '10-Day Challenge (2.00)',
+        bannerPrefix: 'J',
+        days: 10,
+        multiplier: 2.0,
+        oddsLabel: '2.00',
+        footerTags: '#JRollover &nbsp;&bull;&nbsp; #10DayChallenge',
+        footerSummary: 'Full Rollover &bull; Odds 2.00 &bull; 10 Days',
+        filePrefix: 'J_Rollover_10Days_',
+        storageKeyCode: 'jrollover_10day_code',
+        storageKeyStake: 'jrollover_10day_stake',
+        storageKeyStates: 'jrollover_10day_states'
+      },
+      '10day_150': {
+        id: '10day_150',
+        label: '10-Day Safe Challenge (1.50+)',
+        bannerPrefix: '1.5+',
+        days: 10,
+        multiplier: 1.5,
+        oddsLabel: '1.50+',
+        footerTags: '#JRollover &nbsp;&bull;&nbsp; #10DaySafeRollover',
+        footerSummary: 'Full Rollover &bull; Odds 1.50+ &bull; 10 Days',
+        filePrefix: 'J_Rollover_10Days_150_',
+        storageKeyCode: 'jrollover_10day150_code',
+        storageKeyStake: 'jrollover_10day150_stake',
+        storageKeyStates: 'jrollover_10day150_states'
+      },
+      '5day': {
+        id: '5day',
+        label: '5-Day Challenge (3.00+)',
+        bannerPrefix: '3+',
+        days: 5,
+        multiplier: 3.0,
+        oddsLabel: '3.00+',
+        footerTags: '#JRollover &nbsp;&bull;&nbsp; #5DayChallenge',
+        footerSummary: 'Full Rollover &bull; Odds 3.00+ &bull; 5 Days',
+        filePrefix: 'J_Rollover_5Days_',
+        storageKeyCode: 'jrollover_5day_code',
+        storageKeyStake: 'jrollover_5day_stake',
+        storageKeyStates: 'jrollover_5day_states'
+      },
+      '3day': {
+        id: '3day',
+        label: '3-Day Challenge (5.00+)',
+        bannerPrefix: '5',
+        days: 3,
+        multiplier: 5.0,
+        oddsLabel: '5.00+',
+        footerTags: '#5Rollover &nbsp;&bull;&nbsp; #3DayChallenge',
+        footerSummary: 'Full Rollover &bull; Odds 5.00+ &bull; 3 Days',
+        filePrefix: '5_Rollover_3Days_',
+        storageKeyCode: 'jrollover_3day_code',
+        storageKeyStake: 'jrollover_3day_stake',
+        storageKeyStates: 'jrollover_3day_states'
+      }
+    };
+
+    let currentChallengeKey = '10day';
+
+    function formatNumber(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function getSafeStake(key) {
+      const saved = parseFloat(localStorage.getItem(CHALLENGES[key].storageKeyStake));
+      return (!isNaN(saved) && saved >= MIN_START_LIMIT) ? saved : MIN_START_LIMIT;
+    }
+
+    // =================================================================
+    // NOTIFICATION SOUND CHIME (Web Audio API - No External File Needed)
+    // =================================================================
+    function playNotificationTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1174.66, now + 0.11);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } catch (e) {}
+    }
+
+    // Challenge chooser layout preference
+    function setChallengeChooserView(mode) {
+      const boxes = document.getElementById('challengeCards');
+      if (!boxes) return;
+      const useTable = mode === 'table';
+      // Boxes = full-width cards; Table = 2-col compact grid (same cards)
+      boxes.style.display = 'grid';
+      boxes.classList.toggle('challenge-grid-2col', useTable);
+      const table = document.getElementById('challengeTableView');
+      if (table) table.style.display = 'none';
+      document.getElementById('challengeBoxesBtn').classList.toggle('active', !useTable);
+      document.getElementById('challengeTableBtn').classList.toggle('active', useTable);
+      localStorage.setItem('jrollover_challenge_view', mode);
+    }
+    function openSettingsPage() {
+      syncSettingsControls();
+      navigateWithLoader('settings-screen','Inafungua Settings...');
+    }
+    function saveAppSetting(key,value) { localStorage.setItem('jrollover_setting_'+key,String(value)); }
+    function getAppSetting(key,fallback) { const v=localStorage.getItem('jrollover_setting_'+key); return v===null?fallback:v==='true'; }
+    function setAppTheme(theme) {
+      document.body.classList.remove('jr-light','jr-black');
+      let resolved=theme;
+      if(theme==='system') resolved=window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+      if(resolved==='light') document.body.classList.add('jr-light');
+      if(resolved==='black') document.body.classList.add('jr-black');
+      document.body.classList.toggle('jr-no-animations', !getAppSetting('animations',true));
+      localStorage.setItem('jrollover_setting_theme',theme);
+    }
+    function syncSettingsControls() {
+      const theme=localStorage.getItem('jrollover_setting_theme')||'dark';
+      document.getElementById('appThemeSelect').value=theme;
+      document.getElementById('animationsToggle').checked=getAppSetting('animations',true);
+      document.getElementById('soundToggle').checked=getAppSetting('sound',true);
+      document.getElementById('vibrationToggle').checked=getAppSetting('vibration',true);
+      document.getElementById('pushToggle').checked=('Notification' in window && Notification.permission==='granted' && localStorage.getItem('jrollover_push_enabled')==='true');
+      document.getElementById('installStatusText').textContent=isMiniAppInstalled()?'Mini App imeshasakinishwa kwenye kifaa hiki.':'Tumia kitufe kidogo cha Install chini ya Home Page.';
+    }
+    async function requestPushPermission(enabled) {
+      if(!enabled){localStorage.setItem('jrollover_push_enabled','false');return;}
+      if(!('Notification' in window)){showLiveToast('Browser hii haiungi mkono Push Notification.');document.getElementById('pushToggle').checked=false;return;}
+      let permission=Notification.permission;
+      if(permission==='default'){try{permission=await Notification.requestPermission();}catch(e){permission='denied';}}
+      const ok=permission==='granted';
+      localStorage.setItem('jrollover_push_enabled',String(ok));
+      document.getElementById('pushToggle').checked=ok;
+      showLiveToast(ok?'Notification permission imeruhusiwa.':'Ruhusa haijatolewa. Angalia Site settings za browser.');
+    }
+    function openSystemNotificationSettings(){
+      if('Notification' in window && Notification.permission==='default'){Notification.requestPermission().then(()=>syncSettingsControls()).catch(()=>{});}
+      else showLiveToast('Fungua Site settings za Chrome > Notifications ili kubadili ruhusa.');
+    }
+    function testAppAlert(){
+      if(getAppSetting('sound',true)) playNotificationTone();
+      if(getAppSetting('vibration',true) && navigator.vibrate) navigator.vibrate([150,80,150]);
+      showLiveToast('Jaribio la sauti na vibration.');
+    }
+    function clearAppCachePrompt(){
+      if(!confirm('Refresh app? Data za profile na challenges hazitafutwa.')) return;
+      if('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update()));
+      location.reload();
+    }
+
+    // =================================================================
+    // PAGE-TO-PAGE NAVIGATION WITH 1.20s LOADING + PHONE BACK BUTTON
+    // =================================================================
+    // Allow Android/iOS/browser back to move between app screens (not blocked).
+    let _navHistorySilent = false;
+    let _currentScreenId = 'welcome-screen';
+
+    function getActiveScreenId() {
+      const el = document.querySelector('.screen.active');
+      return el ? el.id : _currentScreenId;
+    }
+
+    function activateScreenImmediately(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (!target) return;
+      target.classList.add('active');
+      _currentScreenId = screenId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const sticky = document.getElementById('hubStickyTop');
+      if (sticky) sticky.style.display = (screenId === 'hub-screen') ? 'block' : 'none';
+    }
+
+    function pushScreenHistory(screenId) {
+      if (_navHistorySilent) return;
+      try {
+        const state = { jrScreen: screenId, t: Date.now() };
+        const url = '#' + screenId.replace(/-screen$/, '');
+        if (history.state && history.state.jrScreen === screenId) {
+          history.replaceState(state, '', url);
+        } else {
+          history.pushState(state, '', url);
+        }
+      } catch (e) {}
+    }
+
+    function navigateWithLoader(targetScreenId, labelText, beforeShowCallback, options) {
+      if (window._pageTransitionTimer) return;
+      const opts = options || {};
+      const skipHistory = !!opts.skipHistory;
+      const overlay = document.getElementById('pageLoaderOverlay');
+      const barFill = overlay.querySelector('.loader-bar-fill');
+      document.getElementById('pageLoaderText').textContent = labelText || 'Inapakia...';
+
+      barFill.style.animation = 'none';
+      void barFill.offsetWidth;
+      barFill.style.animation = 'loaderProgress 1.2s ease-in-out forwards';
+
+      overlay.classList.add('active');
+
+      window._pageTransitionTimer = setTimeout(() => {
+        if (typeof beforeShowCallback === 'function') {
+          beforeShowCallback();
+        }
+        activateScreenImmediately(targetScreenId);
+        if (!skipHistory) pushScreenHistory(targetScreenId);
+        overlay.classList.remove('active');
+        window._pageTransitionTimer = null;
+      }, PAGE_TRANSITION_MS);
+    }
+
+    // Phone navigation bar / browser Back: go to previous app screen
+    window.addEventListener('popstate', function (ev) {
+      const state = ev.state;
+      let screenId = state && state.jrScreen ? state.jrScreen : null;
+      if (!screenId && location.hash) {
+        const h = location.hash.replace(/^#/, '');
+        const map = {
+          welcome: 'welcome-screen',
+          profile: 'profile-setup-screen',
+          hub: 'hub-screen',
+          tracker: 'tracker-screen',
+          chat: 'chat-screen',
+          settings: 'settings-screen',
+          notifications: 'notifications-screen'
+        };
+        screenId = map[h] || (document.getElementById(h + '-screen') ? h + '-screen' : null);
+      }
+      if (!screenId || !document.getElementById(screenId)) {
+        screenId = 'hub-screen';
+        if (!document.getElementById('hub-screen')) screenId = 'welcome-screen';
+      }
+      _navHistorySilent = true;
+      // Close any open modals first for a natural back feel
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      activateScreenImmediately(screenId);
+      if (screenId === 'tracker-screen' && typeof renderTracker === 'function') {
+        try { renderTracker(); } catch (e) {}
+      }
+      if (screenId === 'hub-screen') {
+        try {
+          if (typeof syncHubProfileCircle === 'function') syncHubProfileCircle();
+          if (typeof refreshHubCards === 'function') refreshHubCards();
+          if (typeof updateBadges === 'function') updateBadges();
+        } catch (e) {}
+      }
+      _navHistorySilent = false;
+    });
+
+    // Seed history so the first Back stays inside the app when possible
+    (function seedHistory() {
+      try {
+        const initial = getActiveScreenId() || 'welcome-screen';
+        history.replaceState({ jrScreen: initial, t: Date.now() }, '', '#' + initial.replace(/-screen$/, ''));
+      } catch (e) {}
+    })();
+
+    // =================================================================
+    // NOTIFICATIONS & SOUND/ICON ALERT
+    // =================================================================
+    function getNotifications() {
+      try {
+        return JSON.parse(localStorage.getItem('jrollover_notifications')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveNotifications(list) {
+      localStorage.setItem('jrollover_notifications', JSON.stringify(list));
+      updateBadges();
+    }
+
+    function syncNotificationPermissionButton() {
+      const btn = document.getElementById('notificationPermissionBtn');
+      if (!btn) return;
+      const enabled = localStorage.getItem('jrollover_notifications_enabled') === 'true';
+      btn.textContent = enabled ? 'Zima taarifa' : 'Washa taarifa';
+    }
+
+    async function toggleAdminNotifications() {
+      if (!isAdminUnlocked) return;
+      const enabled = localStorage.getItem('jrollover_notifications_enabled') === 'true';
+      if (enabled) {
+        localStorage.setItem('jrollover_notifications_enabled', 'false');
+        syncNotificationPermissionButton();
+        showLiveToast('Taarifa zimezimwa. Hakuna notification itakayotumwa.');
+        return;
+      }
+      if ('Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (e) {}
+      }
+      localStorage.setItem('jrollover_notifications_enabled', 'true');
+      syncNotificationPermissionButton();
+      showLiveToast('Taarifa zimewashwa. Zitatumwa baada ya Admin kubonyeza Apply.');
+    }
+
+    function pushNotification(message, adminOnly = false) {
+      // No notification is created or displayed unless Admin has enabled publishing.
+      if (localStorage.getItem('jrollover_notifications_enabled') !== 'true') return;
+      const list = getNotifications();
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+                      ' • ' + now.toLocaleDateString();
+
+      list.unshift({
+        id: Date.now() + Math.random(),
+        text: message,
+        time: timeStr,
+        unread: true,
+        adminOnly: adminOnly
+      });
+
+      if (list.length > 50) list.pop();
+      saveNotifications(list);
+
+      if (!adminOnly || isAdminUnlocked) {
+        playNotificationTone();
+        showLiveToast(message);
+        triggerPhoneStatusNotification(message);
+      }
+    }
+
+    function triggerPhoneStatusNotification(message) {
+      const unreadCount = getNotifications().filter(n => n.unread && (!n.adminOnly || isAdminUnlocked)).length;
+      if ('setAppBadge' in navigator) {
+        navigator.setAppBadge(unreadCount).catch(() => {});
+      }
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const sendSystemNotif = () => {
+        try {
+          new Notification('J ROLLOVERS • Ujumbe Mpya', {
+            body: message,
+            icon: window.APP_LOGO_URL,
+            badge: window.APP_LOGO_URL,
+            vibrate: [180, 90, 180],
+            tag: 'j-rollovers-alert'
+          });
+        } catch (e) {}
+      };
+
+      sendSystemNotif();
+    }
+
+    function showLiveToast(msg) {
+      const toast = document.getElementById('fbToast');
+      document.getElementById('fbToastMsg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+
+    function getUnreadChatCount() {
+      const store = getChatStore();
+      if (isAdminUnlocked) {
+        let total = 0;
+        Object.values(store).forEach(arr => {
+          total += (arr || []).filter(m => m.sender === 'user' && m.unreadForAdmin).length;
+        });
+        return total;
+      } else {
+        const uid = localStorage.getItem('jrollover_user_id') || 'guest_thread';
+        const arr = store[uid] || [];
+        return arr.filter(m => m.sender === 'admin' && m.unreadForUser).length;
+      }
+    }
+
+    function updateBadges() {
+      const unreadNotifs = getNotifications().filter(n => n.unread && (!n.adminOnly || isAdminUnlocked)).length;
+      const notifBadge = document.getElementById('notifBadge');
+      if (unreadNotifs > 0) {
+        notifBadge.textContent = unreadNotifs > 99 ? '99+' : unreadNotifs;
+        notifBadge.classList.add('show');
+      } else {
+        notifBadge.classList.remove('show');
+      }
+
+      const unreadChats = getUnreadChatCount();
+      const chatBadge = document.getElementById('chatBadge');
+      if (unreadChats > 0) {
+        chatBadge.textContent = unreadChats > 99 ? '99+' : unreadChats;
+        chatBadge.classList.add('show');
+      } else {
+        chatBadge.classList.remove('show');
+      }
+    }
+
+    function openNotificationsPage() {
+      document.getElementById('fbToast').classList.remove('show');
+      navigateWithLoader('notifications-screen', 'Inafungua Taarifa...', () => {
+        renderNotificationsPage();
+      });
+    }
+
+    function renderNotificationsPage() {
+      const announceBox = document.getElementById('adminAnnounceBox');
+      if (isAdminUnlocked) {
+        announceBox.classList.add('visible');
+      } else {
+        announceBox.classList.remove('visible');
+      }
+      const permissionBox = document.getElementById('notificationPermissionBox');
+      if (permissionBox) permissionBox.style.display = isAdminUnlocked ? 'block' : 'none';
+      syncNotificationPermissionButton();
+
+      const list = getNotifications();
+      const container = document.getElementById('notifFullListContainer');
+      container.innerHTML = '';
+
+      const visibleList = list.filter(n => !n.adminOnly || isAdminUnlocked);
+
+      if (visibleList.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:#64748b;padding:30px 12px;font-size:13.5px;">Hakuna taarifa yoyote kwa sasa.</div>';
+      } else {
+        visibleList.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'notif-full-card' + (item.unread ? ' unread' : '');
+          div.innerHTML = `
+            <div class="notif-full-icon">J</div>
+            <div class="notif-full-body">
+              <div class="notif-full-text">${item.text}</div>
+              <div class="notif-full-time">${item.time}</div>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      list.forEach(n => {
+        if (!n.adminOnly || isAdminUnlocked) n.unread = false;
+      });
+      saveNotifications(list);
+
+      if ('clearAppBadge' in navigator) {
+        navigator.clearAppBadge().catch(() => {});
+      }
+    }
+
+    function publishAdminAnnouncement() {
+      if (!isAdminUnlocked) return;
+      const textarea = document.getElementById('adminAnnouncementInput');
+      const text = textarea.value.trim();
+      if (!text) {
+        showLiveToast('Andika tangazo kwanza.');
+        return;
+      }
+      textarea.value = '';
+      pushNotification(`📢 TANGAZO LA ADMIN: ${text}`, false);
+      renderNotificationsPage();
+    }
+
+    // =================================================================
+    // PROFILE: SHOWN ONCE FOR NEW USERS / EDIT INSIDE APP
+    // =================================================================
+    function hasRegisteredBefore() {
+      const name = localStorage.getItem('jrollover_username');
+      const avatar = localStorage.getItem('jrollover_avatar');
+      return Boolean(name && name.trim().length > 0 && avatar && avatar.length > 0);
+    }
+
+    function handleGetStarted() {
+
+      // Show registration screen ONLY once for a brand-new user
+      if (!hasRegisteredBefore()) {
+        isEditingInsideApp = false;
+        prepareProfileScreen(false);
+        navigateWithLoader('profile-setup-screen', 'Inafungua Usajili wa Profile...');
+      } else {
+        goToHub();
+      }
+    }
+
+    function openEditProfileInsideApp() {
+      isEditingInsideApp = true;
+      prepareProfileScreen(true);
+      navigateWithLoader('profile-setup-screen', 'Inafungua Edit Profile...');
+    }
+
+    function prepareProfileScreen(editMode) {
+      const headingTop = document.getElementById('profileHeadingTop');
+      const headingSub = document.getElementById('profileHeadingSub');
+      const subText = document.getElementById('profileSubText');
+      const cancelBtn = document.getElementById('cancelEditProfileBtn');
+
+      if (editMode) {
+        headingTop.firstChild.textContent = 'Hariri ';
+        headingSub.textContent = 'EDIT PROFILE';
+        subText.textContent = 'Badilisha picha ya profile au jina lako kisha bofya Save.';
+        cancelBtn.style.display = 'block';
+      } else {
+        headingTop.firstChild.textContent = 'Sajili ';
+        headingSub.textContent = 'PROFILE YAKO';
+        subText.textContent = 'Jaza jina na uchague picha kutoka storage (mara moja tu).';
+        cancelBtn.style.display = 'none';
+      }
+
+      const savedName = localStorage.getItem('jrollover_username') || '';
+      const savedAvatar = localStorage.getItem('jrollover_avatar') || '';
+      tempSetupAvatar = savedAvatar;
+
+      document.getElementById('setupNameInput').value = savedName;
+      clearProfileValidation();
+
+      const previewImg = document.getElementById('setupPreviewImg');
+      const placeholder = document.getElementById('setupPlaceholder');
+
+      if (savedAvatar) {
+        previewImg.src = savedAvatar;
+        previewImg.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        previewImg.style.display = 'none';
+        placeholder.style.display = 'flex';
+      }
+    }
+
+    function clearProfileValidation() {
+      document.getElementById('profileValidationMsg').style.display = 'none';
+      document.getElementById('setupNameInput').style.borderColor = 'rgba(234, 179, 8, 0.6)';
+    }
+
+    function handleSetupPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      clearProfileValidation();
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgObj = new Image();
+        imgObj.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 240;
+          let w = imgObj.width;
+          let h = imgObj.height;
+          if (w > h) {
+            if (w > maxDim) { h *= maxDim / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(imgObj, 0, 0, w, h);
+          tempSetupAvatar = canvas.toDataURL('image/jpeg', 0.85);
+
+          const previewImg = document.getElementById('setupPreviewImg');
+          const placeholder = document.getElementById('setupPlaceholder');
+          previewImg.src = tempSetupAvatar;
+          previewImg.style.display = 'block';
+          placeholder.style.display = 'none';
+        };
+        imgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileAndProceed() {
+      const nameInput = document.getElementById('setupNameInput');
+      const cleanName = nameInput.value.trim();
+      const errBox = document.getElementById('profileValidationMsg');
+
+      if (!cleanName || !tempSetupAvatar) {
+        errBox.textContent = !cleanName && !tempSetupAvatar
+          ? 'Lazima uchague picha ya profile na kuandika jina lako kwanza!'
+          : (!cleanName ? 'Tafadhali andika jina lako la profile!' : 'Tafadhali chagua picha ya profile kwenye storage!');
+        errBox.style.display = 'block';
+        if (!cleanName) {
+          nameInput.focus();
+          nameInput.style.borderColor = '#ef4444';
+        }
+        return;
+      }
+
+      const isNewUser = !localStorage.getItem('jrollover_user_id');
+      const userId = localStorage.getItem('jrollover_user_id') || ('user_' + Date.now());
+
+      localStorage.setItem('jrollover_user_id', userId);
+      localStorage.setItem('jrollover_username', cleanName);
+      try {
+        localStorage.setItem('jrollover_avatar', tempSetupAvatar);
+      } catch (e) {}
+
+      registerUserInDirectory({
+        id: userId,
+        name: cleanName,
+        avatar: tempSetupAvatar,
+        joinedAt: new Date().toLocaleString()
+      }, isNewUser);
+
+      const statusText = isEditingInsideApp ? 'Inahifadhi mabadiliko ya profile...' : 'Inakamilisha usajili wako...';
+      navigateWithLoader('hub-screen', statusText, () => {
+        syncHubProfileCircle();
+        refreshHubCards();
+        updateBadges();
+        updateUsersCount();
+      });
+    }
+
+    function getUsersDirectory() {
+      try {
+        return JSON.parse(localStorage.getItem('jrollover_users_directory')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function registerUserInDirectory(userObj, isNewUser) {
+      const users = getUsersDirectory();
+      const idx = users.findIndex(u => u.id === userObj.id);
+      if (idx >= 0) {
+        users[idx].name = userObj.name;
+        users[idx].avatar = userObj.avatar;
+        users[idx].lastSeen = 'Yupo Online Sasa';
+      } else {
+        userObj.lastSeen = 'Yupo Online Sasa';
+        users.unshift(userObj);
+      }
+      localStorage.setItem('jrollover_users_directory', JSON.stringify(users));
+      updateUsersCount();
+
+      if (isNewUser) {
+        pushNotification(`👤 Mtumiaji mpya "${userObj.name}" ameingia kwenye J Rollovers!`, true);
+      }
+    }
+
+    function updateUsersCount() {
+      const users = getUsersDirectory();
+      document.getElementById('usersCountBadge').textContent = users.length;
+    }
+
+    function syncHubProfileCircle() {
+      const savedName = localStorage.getItem('jrollover_username') || 'J';
+      const savedAvatar = localStorage.getItem('jrollover_avatar') || '';
+      const img = document.getElementById('hubProfileImg');
+      const initial = document.getElementById('hubProfileInitial');
+
+      if (savedAvatar) {
+        img.src = savedAvatar;
+        img.style.display = 'block';
+        initial.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        initial.style.display = 'block';
+        initial.textContent = savedName.trim().charAt(0).toUpperCase() || 'J';
+      }
+    }
+
+    function openUsersModal() {
+      if (!isAdminUnlocked) return;
+      const users = getUsersDirectory();
+      const container = document.getElementById('usersListContainer');
+      container.innerHTML = '';
+
+      if (users.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:#64748b;padding:20px;">Hakuna mtumiaji aliyesajiliwa bado.</div>';
+      } else {
+        users.forEach(u => {
+          const row = document.createElement('div');
+          row.className = 'user-row-card';
+          const avatarHtml = u.avatar
+            ? `<img src="${u.avatar}" alt="${u.name}" />`
+            : `<span>${(u.name || 'J').charAt(0).toUpperCase()}</span>`;
+
+          row.innerHTML = `
+            <div class="user-row-avatar">${avatarHtml}</div>
+            <div class="user-row-info">
+              <div class="user-row-name">${u.name}</div>
+              <div class="user-row-meta">● ${u.lastSeen || 'Active'} • ${u.joinedAt || ''}</div>
+            </div>
+            <span style="color:#38bdf8;font-weight:800;">&rarr;</span>
+          `;
+          row.onclick = () => inspectUserProfile(u);
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById('usersModal').classList.add('open');
+    }
+
+    function inspectUserProfile(user) {
+      const img = document.getElementById('inspectUserImg');
+      const init = document.getElementById('inspectUserInitial');
+      if (user.avatar) {
+        img.src = user.avatar;
+        img.style.display = 'block';
+        init.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        init.style.display = 'flex';
+        init.textContent = (user.name || 'J').charAt(0).toUpperCase();
+      }
+      document.getElementById('inspectUserName').textContent = user.name;
+      document.getElementById('inspectUserJoined').textContent = 'Aliingia: ' + (user.joinedAt || 'Hivi punde');
+      document.getElementById('userDetailModal').classList.add('open');
+    }
+
+    // =================================================================
+    // CHAT ("Muulize Admin" - Text, Image & Audio Only; No Video)
+    // =================================================================
+    function getChatStore() {
+      try {
+        return JSON.parse(localStorage.getItem('jrollover_chats')) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChatStore(store) {
+      localStorage.setItem('jrollover_chats', JSON.stringify(store));
+      updateBadges();
+    }
+
+    function markChatThreadAsRead(threadId) {
+      const store = getChatStore();
+      if (!store[threadId]) return;
+      store[threadId].forEach(m => {
+        if (isAdminUnlocked && m.sender === 'user') { m.unreadForAdmin = false; m.readByAdmin = true; }
+        if (!isAdminUnlocked && m.sender === 'admin') { m.unreadForUser = false; m.readByUser = true; }
+      });
+      saveChatStore(store);
+    }
+
+    function openChatPage() {
+      navigateWithLoader('chat-screen', 'Inafungua Muulize Admin...', () => {
+        const selectorWrap = document.getElementById('chatAdminSelector');
+        const selectEl = document.getElementById('chatUserSelect');
+
+        if (isAdminUnlocked) {
+          selectorWrap.classList.add('visible');
+          const users = getUsersDirectory();
+          const store = getChatStore();
+          const threadIds = Array.from(new Set([
+            ...users.map(u => u.id),
+            ...Object.keys(store)
+          ]));
+
+          selectEl.innerHTML = '';
+          if (threadIds.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = 'guest_thread';
+            opt.textContent = 'Mtumiaji wa Kawaida';
+            selectEl.appendChild(opt);
+          } else {
+            threadIds.forEach(uid => {
+              const foundUser = users.find(u => u.id === uid);
+              const opt = document.createElement('option');
+              opt.value = uid;
+              opt.textContent = foundUser ? foundUser.name : uid;
+              selectEl.appendChild(opt);
+            });
+          }
+        } else {
+          selectorWrap.classList.remove('visible');
+        }
+
+        syncChatContactHeader();
+        const theme = localStorage.getItem('jrollover_chat_theme') || 'normal';
+        document.getElementById('chat-screen').classList.add('chat-theme-' + theme);
+        renderChatMessages();
+      });
+    }
+
+    function getActiveChatThreadId() {
+      if (isAdminUnlocked) {
+        return document.getElementById('chatUserSelect').value || 'guest_thread';
+      }
+      return localStorage.getItem('jrollover_user_id') || 'guest_thread';
+    }
+
+    function escapeChatText(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function openChatImage(src) {
+      const w = window.open();
+      if (w) { w.document.write('<img src="' + src + '" style="max-width:100%;height:auto;display:block;margin:auto">'); }
+    }
+    function cycleChatTheme() {
+      const screen = document.getElementById('chat-screen');
+      const current = localStorage.getItem('jrollover_chat_theme') || 'normal';
+      const next = current === 'normal' ? 'white' : (current === 'white' ? 'black' : 'normal');
+      ['chat-theme-white','chat-theme-black','chat-theme-normal'].forEach(c => screen.classList.remove(c));
+      screen.classList.add('chat-theme-' + next);
+      localStorage.setItem('jrollover_chat_theme', next);
+    }
+    function syncChatContactHeader() {
+      const id = getActiveChatThreadId();
+      const user = getUsersDirectory().find(u => u.id === id);
+      const name = isAdminUnlocked ? (user ? user.name : 'Mtumiaji') : 'Admin';
+      const avatar = isAdminUnlocked ? (user && user.avatar) : '';
+      document.getElementById('chatContactName').textContent = name;
+      const av = document.getElementById('chatContactAvatar');
+      av.innerHTML = avatar ? `<img src="${avatar}" alt="">` : (name.charAt(0).toUpperCase() || 'J');
+    }
+
+    function renderChatMessages() {
+      const threadId = getActiveChatThreadId();
+      markChatThreadAsRead(threadId);
+
+      const store = getChatStore();
+      const msgs = store[threadId] || [];
+      const area = document.getElementById('chatMessagesArea');
+      area.innerHTML = '';
+
+      if (msgs.length === 0) {
+        area.innerHTML = `
+          <div style="text-align:center;color:#94a3b8;font-size:12.5px;margin-top:24px;padding:0 16px;">
+            Una swali lolote kuhusu mikeka au rollovers? Tuma ujumbe, picha, au voice note kwa Admin.
+          </div>
+        `;
+        return;
+      }
+
+      msgs.forEach(m => {
+        const isMe = isAdminUnlocked ? (m.sender === 'admin') : (m.sender === 'user');
+        const row = document.createElement('div');
+        row.className = 'chat-bubble-row ' + (isMe ? 'me' : 'other');
+
+        let contentHtml = '';
+        if (m.type === 'image') {
+          contentHtml = `<img class="chat-photo-msg" onclick="openChatImage(this.src)" src="${m.mediaData}" alt="Picha iliyotumwa" />`;
+        } else if (m.type === 'audio') {
+          contentHtml = `<audio class="chat-audio-msg" controls preload="metadata" src="${m.mediaData}"></audio>`;
+        } else {
+          contentHtml = escapeChatText(m.text || '');
+        }
+        const profile = m.sender === 'admin' ? (window.APP_LOGO_URL || '') : (m.avatar || localStorage.getItem('jrollover_avatar') || '');
+        const avatarHtml = profile ? `<img class="chat-mini-avatar" src="${profile}" alt="">` : `<span class="chat-mini-avatar" style="display:grid;place-items:center;color:#fff;">${(m.senderName || 'J').charAt(0).toUpperCase()}</span>`;
+        const unreadFlag = m.sender === 'admin' ? m.unreadForUser : m.unreadForAdmin;
+        const ticks = isMe ? `<span class="chat-read-status">${unreadFlag ? '✓' : '✓✓'}</span>` : '';
+        row.innerHTML = `
+          <div class="chat-sender-line">${avatarHtml}<div class="chat-sender-tag">${escapeChatText(m.senderName || '')}</div></div>
+          <div class="chat-bubble">${contentHtml}</div>
+          <div class="chat-time-tag">${m.time}${ticks}</div>
+        `;
+        area.appendChild(row);
+      });
+
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function appendMessageToStore(payload) {
+      const threadId = getActiveChatThreadId();
+      const store = getChatStore();
+      if (!store[threadId]) store[threadId] = [];
+
+      const myName = isAdminUnlocked
+        ? 'Admin'
+        : (localStorage.getItem('jrollover_username') || 'Mtumiaji');
+
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      store[threadId].push({
+        sender: isAdminUnlocked ? 'admin' : 'user',
+        senderName: myName,
+        type: payload.type || 'text',
+        text: payload.text || '',
+        mediaData: payload.mediaData || '',
+        avatar: isAdminUnlocked ? '' : (localStorage.getItem('jrollover_avatar') || ''),
+        time: timeStr,
+        unreadForAdmin: !isAdminUnlocked,
+        unreadForUser: isAdminUnlocked
+      });
+
+      try {
+        saveChatStore(store);
+      } catch (e) {
+        showLiveToast('Faili ni kubwa sana kuhifadhiwa kwenye kivinjari.');
+        return;
+      }
+
+      renderChatMessages();
+
+      // Chat stays inside the chat screen; it never triggers app/system notifications.
+    }
+
+    function sendChatTextMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendMessageToStore({ type: 'text', text: text });
+    }
+
+    function handleChatPhotoUpload(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showLiveToast('Picha pekee zinakubaliwa.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgObj = new Image();
+        imgObj.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 480;
+          let w = imgObj.width;
+          let h = imgObj.height;
+          if (w > h) {
+            if (w > maxDim) { h *= maxDim / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(imgObj, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+          appendMessageToStore({ type: 'image', mediaData: compressedDataUrl });
+        };
+        imgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleVoiceRecording() {
+      const btn = document.getElementById('voiceRecordBtn');
+
+      if (mediaRecorderInstance && mediaRecorderInstance.state === 'recording') {
+        mediaRecorderInstance.stop();
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedAudioChunks = [];
+          mediaRecorderInstance = new MediaRecorder(stream);
+
+          mediaRecorderInstance.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedAudioChunks.push(ev.data);
+          };
+
+          mediaRecorderInstance.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            btn.classList.remove('recording');
+            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 10a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.93V22h2v-3.07A7 7 0 0 0 19 12Z"/></svg>';
+            const blob = new Blob(recordedAudioChunks, { type: mediaRecorderInstance.mimeType || 'audio/webm' });
+            mediaRecorderInstance = null;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              appendMessageToStore({ type: 'audio', mediaData: e.target.result });
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          mediaRecorderInstance.start();
+          btn.classList.add('recording');
+          btn.textContent = '⏹';
+          showLiveToast('Inarekodi voice note... Bonyeza tena kutuma.');
+          return;
+        } catch (err) {
+          // Fallback to audio file picker if mic permission denied
+        }
+      }
+
+      document.getElementById('chatAudioFallbackInput').click();
+    }
+
+    function handleChatAudioFileUpload(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      if (!file.type.startsWith('audio/')) {
+        showLiveToast('Sauti (Voice note) pekee inakubaliwa.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appendMessageToStore({ type: 'audio', mediaData: e.target.result });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =================================================================
+    // ADMIN LOGIN MODAL (Password: 6181, Error: "Unazingua!")
+    // =================================================================
+    function handleAdminButtonClick() {
+      if (!isAdminUnlocked) {
+        const passInput = document.getElementById('adminPasswordInput');
+        const errMsg = document.getElementById('adminErrorMsg');
+        passInput.value = '';
+        errMsg.style.display = 'none';
+        document.getElementById('adminLoginModal').classList.add('open');
+        setTimeout(() => passInput.focus(), 100);
+      } else {
+        isAdminUnlocked = false;
+        hasUnappliedAdminChanges = false;
+        applyAdminPermissions();
+      }
+    }
+
+    function verifyAdminPassword() {
+      const passInput = document.getElementById('adminPasswordInput');
+      const errMsg = document.getElementById('adminErrorMsg');
+
+      if (passInput.value === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        closeModal('adminLoginModal');
+        applyAdminPermissions();
+        playNotificationTone();
+        showLiveToast('Karibu Admin! Uwezo wote umefunguliwa.');
+      } else {
+        errMsg.textContent = 'Unazingua!';
+        errMsg.style.display = 'none';
+        void errMsg.offsetWidth;
+        errMsg.style.display = 'block';
+        passInput.value = '';
+        passInput.focus();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function applyAdminPermissions() {
+      const hubBtn = document.getElementById('hubAdminBtn');
+      const trackerBtn = document.getElementById('trackerAdminBtn');
+      const adminUsersBtn = document.getElementById('adminUsersBtn');
+      const bookingInput = document.getElementById('bookingCode');
+      const bookingLabel = document.getElementById('bookingLabel');
+      const resetBtn = document.getElementById('resetBtn');
+      const applyBar = document.getElementById('adminApplyBar');
+
+      if (isAdminUnlocked) {
+        hubBtn.textContent = 'Admin ✓';
+        hubBtn.classList.add('is-admin');
+        trackerBtn.textContent = 'Admin ✓';
+        trackerBtn.classList.add('active-admin');
+        adminUsersBtn.classList.add('visible');
+        bookingInput.readOnly = false;
+        bookingInput.placeholder = 'WEKA CODE';
+        bookingLabel.textContent = 'Booking Code (Admin Active)';
+        resetBtn.classList.remove('locked-hidden');
+        if (hasUnappliedAdminChanges) {
+          applyBar.classList.add('visible');
+        }
+      } else {
+        hubBtn.textContent = 'Admin';
+        hubBtn.classList.remove('is-admin');
+        trackerBtn.textContent = 'Admin';
+        trackerBtn.classList.remove('active-admin');
+        adminUsersBtn.classList.remove('visible');
+        bookingInput.readOnly = true;
+        bookingInput.placeholder = 'ADMIN CODE';
+        bookingLabel.textContent = 'Booking Code (Imewekwa na Admin)';
+        resetBtn.classList.add('locked-hidden');
+        applyBar.classList.remove('visible');
+      }
+
+      document.querySelectorAll('.outcome-btn').forEach(btn => {
+        if (isAdminUnlocked) {
+          btn.classList.remove('locked-user');
+        } else {
+          btn.classList.add('locked-user');
+        }
+      });
+
+      updateBadges();
+      updateUsersCount();
+    }
+
+    function markAdminChangesPending(reasonText) {
+      if (!isAdminUnlocked) return;
+      hasUnappliedAdminChanges = true;
+      const bar = document.getElementById('adminApplyBar');
+      document.getElementById('pendingChangesLabel').textContent = reasonText || 'Mabadiliko yapo tayari';
+      bar.classList.add('visible');
+    }
+
+    // Apply button triggers notifications + sound + phone icon alert
+    function applyAdminChanges() {
+      if (!isAdminUnlocked) return;
+      const cfg = CHALLENGES[currentChallengeKey];
+      const code = document.getElementById('bookingCode').value.trim().toUpperCase();
+      localStorage.setItem(cfg.storageKeyCode, code);
+
+      const parts = [];
+      if (code && code !== lastPublishedCode) {
+        parts.push(`Code: ${code}`);
+        lastPublishedCode = code;
+      }
+
+      let states = [];
+      try {
+        states = JSON.parse(localStorage.getItem(cfg.storageKeyStates)) || [];
+      } catch (e) {
+        states = [];
+      }
+
+      const activeDays = states
+        .map((st, idx) => {
+          if (st === 1) return `Siku ${idx + 1}: WIN ✓`;
+          if (st === 2) return `Siku ${idx + 1}: LOSE ✗`;
+          if (st === 3) return `Siku ${idx + 1}: PENDING`;
+          return null;
+        })
+        .filter(Boolean);
+
+      if (activeDays.length > 0) {
+        parts.push(activeDays.join(', '));
+      }
+
+      const summaryText = parts.length > 0
+        ? `🔥 ${cfg.label} (${parts.join(' • ')})`
+        : `🔄 ${cfg.label} imefanyiwa update mpya.`;
+
+      hasUnappliedAdminChanges = false;
+      document.getElementById('adminApplyBar').classList.remove('visible');
+      if (localStorage.getItem('jrollover_notifications_enabled') === 'true') {
+        pushNotification(summaryText, false);
+        if (getAppSetting('sound', true)) playNotificationTone();
+        if (getAppSetting('vibration', true) && navigator.vibrate) navigator.vibrate([180, 90, 180]);
+      }
+    }
+
+    // =================================================================
+    // NAVIGATION & HUB CARDS
+    // =================================================================
+    function goToWelcome() {
+      navigateWithLoader('welcome-screen', 'Inarudi Welcome...');
+    }
+
+    function goToHub() {
+      navigateWithLoader('hub-screen', 'Inapakia Rollovers...', () => {
+        syncHubProfileCircle();
+        refreshHubCards();
+        updateBadges();
+        updateUsersCount();
+      });
+    }
+
+    function refreshHubCards() {
+      const s10 = getSafeStake('10day');
+      document.getElementById('hub-10-stake').textContent = formatNumber(s10) + ' TSH';
+      document.getElementById('hub-10-target').textContent = formatNumber(s10 * Math.pow(2.0, 10)) + ' TSH';
+
+      const s10_150 = getSafeStake('10day_150');
+      document.getElementById('hub-10-150-stake').textContent = formatNumber(s10_150) + ' TSH';
+      document.getElementById('hub-10-150-target').textContent = formatNumber(s10_150 * Math.pow(1.5, 10)) + ' TSH';
+
+      const s5 = getSafeStake('5day');
+      document.getElementById('hub-5-stake').textContent = formatNumber(s5) + ' TSH';
+      document.getElementById('hub-5-target').textContent = formatNumber(s5 * Math.pow(3.0, 5)) + ' TSH';
+
+      const s3 = getSafeStake('3day');
+      document.getElementById('hub-3-stake').textContent = formatNumber(s3) + ' TSH';
+      document.getElementById('hub-3-target').textContent = formatNumber(s3 * Math.pow(5.0, 3)) + ' TSH';
+    }
+
+    function openChallenge(key) {
+      currentChallengeKey = key;
+      hasUnappliedAdminChanges = false;
+      navigateWithLoader('tracker-screen', 'Inapakia Jedwali...', () => {
+        renderTracker();
+      });
+    }
+
+    // =================================================================
+    // TRACKER RENDERING & CONTROLS
+    // =================================================================
+    function renderTracker() {
+      const cfg = CHALLENGES[currentChallengeKey];
+
+      document.getElementById('bannerPrefix').textContent = cfg.bannerPrefix;
+      document.getElementById('footerTags').innerHTML = cfg.footerTags;
+      document.getElementById('footerSummary').innerHTML = cfg.footerSummary;
+
+      const stake = getSafeStake(currentChallengeKey);
+      document.getElementById('baseStakeInput').value = stake;
+
+      const savedCode = localStorage.getItem(cfg.storageKeyCode) || '';
+      lastPublishedCode = savedCode;
+      document.getElementById('bookingCode').value = savedCode;
+
+      renderTableRows(stake);
+      applyAdminPermissions();
+    }
+
+    function getSavedChallengeStates(cfg) {
+      try { return JSON.parse(localStorage.getItem(cfg.storageKeyStates)) || []; }
+      catch (e) { return []; }
+    }
+
+    function setRolloverView(mode) {
+      localStorage.setItem('jrollover_view_mode', mode);
+      const table = mode !== 'boxes';
+      document.getElementById('rolloverTableView').style.display = table ? 'block' : 'none';
+      document.getElementById('rolloverBoxView').style.display = table ? 'none' : 'grid';
+      document.getElementById('tableViewBtn').classList.toggle('active', table);
+      document.getElementById('boxViewBtn').classList.toggle('active', !table);
+    }
+
+    function renderTableRows(baseStake) {
+      const cfg = CHALLENGES[currentChallengeKey];
+      const tbody = document.getElementById('table-body');
+      const boxes = document.getElementById('rolloverBoxView');
+      tbody.innerHTML = '';
+      boxes.innerHTML = '';
+      const savedStates = getSavedChallengeStates(cfg);
+      let currentStake = baseStake >= MIN_START_LIMIT ? baseStake : MIN_START_LIMIT;
+
+      for (let day = 1; day <= cfg.days; day++) {
+        const potential = currentStake * cfg.multiplier;
+        const state = savedStates[day - 1] || 0;
+        const lockClass = isAdminUnlocked ? '' : 'locked-user';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="day">${day}</td>
+          <td class="stake">${formatNumber(currentStake)}</td>
+          <td class="odds">${cfg.oddsLabel}</td>
+          <td class="potential">${formatNumber(potential)}</td>
+          <td><button class="outcome-btn ${getOutcomeClass(state)} ${lockClass}" data-day="${day - 1}" data-state="${state}" onclick="toggleOutcome(this)">${getOutcomeLabel(state)}</button></td>`;
+        tbody.appendChild(tr);
+
+        const box = document.createElement('div');
+        box.className = 'rollover-day-box';
+        box.innerHTML = `<b>DAY ${day}</b>
+          <span>Stake: ${formatNumber(currentStake)} TSH</span>
+          <span>Odds: ${cfg.oddsLabel}</span>
+          <span class="box-potential">${formatNumber(potential)} TSH</span>
+          <button class="outcome-btn ${getOutcomeClass(state)} ${lockClass}" data-day="${day - 1}" data-state="${state}" onclick="toggleOutcome(this)">${getOutcomeLabel(state)}</button>`;
+        boxes.appendChild(box);
+        currentStake = potential;
+      }
+      setRolloverView(localStorage.getItem('jrollover_view_mode') || 'table');
+    }
+
+    function getOutcomeClass(state) {
+      if (state === 1) return 'win';
+      if (state === 2) return 'lose';
+      if (state === 3) return 'pending';
+      return 'empty';
+    }
+
+    function getOutcomeLabel(state) {
+      if (state === 1) return 'WIN ✓';
+      if (state === 2) return 'LOSE ✗';
+      if (state === 3) return 'PENDING';
+      return '&nbsp;';
+    }
+
+    function toggleOutcome(btn) {
+      if (!isAdminUnlocked) {
+        showLiveToast('Matokeo yanabadilishwa na Admin pekee.');
+        return;
+      }
+      const cfg = CHALLENGES[currentChallengeKey];
+      const dayIndex = parseInt(btn.getAttribute('data-day'));
+      let state = parseInt(btn.getAttribute('data-state'));
+      state = (state + 1) % 4;
+
+      btn.setAttribute('data-state', state);
+      btn.classList.remove('empty', 'win', 'lose', 'pending');
+      btn.classList.add(getOutcomeClass(state));
+      btn.innerHTML = getOutcomeLabel(state);
+
+      let savedStates = [];
+      try {
+        savedStates = JSON.parse(localStorage.getItem(cfg.storageKeyStates)) || [];
+      } catch (e) {
+        savedStates = [];
+      }
+      savedStates[dayIndex] = state;
+      localStorage.setItem(cfg.storageKeyStates, JSON.stringify(savedStates));
+
+      markAdminChangesPending(`Siku ya ${dayIndex + 1} imebadilishwa • Bonyeza Apply`);
+    }
+
+    function updateBaseStake(val) {
+      const cfg = CHALLENGES[currentChallengeKey];
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= MIN_START_LIMIT) {
+        localStorage.setItem(cfg.storageKeyStake, num);
+        renderTableRows(num);
+      }
+    }
+
+    function enforceMinStake(input) {
+      const cfg = CHALLENGES[currentChallengeKey];
+      let num = parseFloat(input.value);
+      if (isNaN(num) || num < MIN_START_LIMIT) {
+        num = MIN_START_LIMIT;
+        input.value = MIN_START_LIMIT;
+      }
+      localStorage.setItem(cfg.storageKeyStake, num);
+      renderTableRows(num);
+    }
+
+    function resetCurrentChallenge() {
+      if (!isAdminUnlocked) return;
+      const cfg = CHALLENGES[currentChallengeKey];
+      localStorage.removeItem(cfg.storageKeyStates);
+      const currentStake = getSafeStake(currentChallengeKey);
+      renderTableRows(currentStake);
+      markAdminChangesPending('Reset imefanywa • Bonyeza Apply');
+    }
+
+    const bookingInput = document.getElementById('bookingCode');
+    const bookingExportText = document.getElementById('bookingExportText');
+
+    bookingInput.addEventListener('input', () => {
+      if (!isAdminUnlocked) return;
+      const cfg = CHALLENGES[currentChallengeKey];
+      const upper = bookingInput.value.toUpperCase();
+      bookingInput.value = upper;
+      localStorage.setItem(cfg.storageKeyCode, upper);
+      markAdminChangesPending('Booking Code imebadilishwa • Bonyeza Apply');
+    });
+
+    // =================================================================
+    // HIGH-RES IMAGE EXPORT
+    // =================================================================
+    async function downloadImage() {
+      const cfg = CHALLENGES[currentChallengeKey];
+      const btn = document.getElementById('downloadBtn');
+      const applyBar = document.getElementById('adminApplyBar');
+      const area = document.getElementById('capture-area');
+
+      btn.disabled = true;
+      btn.textContent = 'Inatengeneza picha...';
+
+      bookingExportText.textContent = bookingInput.value || ' ';
+      bookingInput.style.display = 'none';
+      applyBar.classList.remove('visible');
+      bookingExportText.style.display = 'block';
+
+      try {
+        const pixelRatio = Math.min(Math.max(window.devicePixelRatio || 1, 3), 4);
+
+        const dataUrl = await htmlToImage.toPng(area, {
+          pixelRatio: pixelRatio,
+          cacheBust: true,
+          backgroundColor: '#060d18',
+          style: { transform: 'none' }
+        });
+
+        const link = document.createElement('a');
+        link.download = cfg.filePrefix + new Date().toISOString().slice(0, 10) + '_HD.png';
+        link.href = dataUrl;
+        link.click();
+      } catch (err) {
+        alert('Hitilafu wakati wa kupakua picha: ' + err.message);
+      } finally {
+        bookingExportText.style.display = 'none';
+        bookingInput.style.display = 'block';
+        if (isAdminUnlocked && hasUnappliedAdminChanges) {
+          applyBar.classList.add('visible');
+        }
+        btn.disabled = false;
+        btn.textContent = '📥 Download Picha';
+      }
+    }
+
+    // PWA install prompt: hidden after install; fallback explains browser install menu.
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      const btn = document.getElementById('installMiniAppBtn');
+      if (btn && !isMiniAppInstalled()) btn.style.display = 'block';
+    });
+    function isMiniAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true ||
+        localStorage.getItem('jrollover_miniapp_installed') === 'true';
+    }
+    async function installMiniApp() {
+      if (isMiniAppInstalled()) {
+        document.getElementById('installMiniAppBtn').style.display = 'none';
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const result = await deferredInstallPrompt.userChoice;
+        if (result && result.outcome === 'accepted') {
+          localStorage.setItem('jrollover_miniapp_installed', 'true');
+          document.getElementById('installMiniAppBtn').style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showLiveToast('Fungua menyu ya Chrome (⋮) kisha chagua Install app au Add to Home screen.');
+      }
+    }
+    window.addEventListener('appinstalled', () => {
+      localStorage.setItem('jrollover_miniapp_installed', 'true');
+      const btn = document.getElementById('installMiniAppBtn');
+      if (btn) btn.style.display = 'none';
+    });
+    window.addEventListener('pageshow', () => {
+      const btn = document.getElementById('installMiniAppBtn');
+      if (btn && isMiniAppInstalled()) btn.style.display = 'none';
+    });
+
+    // Initialize App State
+    setAppTheme(localStorage.getItem('jrollover_setting_theme') || 'dark');
+    /* Default: Boxes = full-width cards (pic 1). Table = 2-col grid (pic 2). */
+    setChallengeChooserView(localStorage.getItem('jrollover_challenge_view') || 'boxes');
+    // Sticky top only visible on hub
+    (function () {
+      const sticky = document.getElementById('hubStickyTop');
+      const hubActive = document.getElementById('hub-screen') && document.getElementById('hub-screen').classList.contains('active');
+      if (sticky) sticky.style.display = hubActive ? 'block' : 'none';
+    })();
+    const miniInstallButton = document.getElementById('installMiniAppBtn');
+    if (miniInstallButton) miniInstallButton.style.display = isMiniAppInstalled() ? 'none' : 'inline-flex';
+    syncHubProfileCircle();
+    refreshHubCards();
+    applyAdminPermissions();
+  </script>
+
+  <!-- FIXED bottom nav — outside screens so position:fixed always sticks to viewport -->
+  <div class="hub-sticky-top" id="hubStickyTop" style="display:none;">
+      <div class="hub-topbar-inner">
+        <div class="topbar-left-group">
+          <button class="admin-toggle-btn" id="hubAdminBtn" onclick="handleAdminButtonClick()">
+            Admin
+          </button>
+          <button class="users-list-btn" id="adminUsersBtn" onclick="openUsersModal()">
+            👥 Watu (<span id="usersCountBadge">0</span>)
+          </button>
+        </div>
+        <div class="topbar-right-group">
+          <button class="icon-circle-btn" onclick="openChatPage()" title="Muulize Admin">
+            💬
+            <span class="count-badge" id="chatBadge">0</span>
+          </button>
+          <button class="icon-circle-btn settings-top-btn" onclick="openSettingsPage()" title="Settings">⚙️</button>
+          <button class="icon-circle-btn" onclick="openNotificationsPage()" title="Taarifa">
+            🔔
+            <span class="count-badge" id="notifBadge">0</span>
+          </button>
+          <div class="hub-profile-circle" onclick="openEditProfileInsideApp()" title="Edit Profile">
+            <img id="hubProfileImg" alt="Profile" />
+            <span id="hubProfileInitial">J</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>
